@@ -1,6 +1,6 @@
 # Plugin-Ladezeit-Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.5.0
+**Version:** 1.6.1
 
 WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is German by default (source language) and ships with English, Danish, Italian and French translations.
 
@@ -13,6 +13,8 @@ WordPress plugin that measures how long each plugin takes to load and shows wher
 - Server benchmark (CPU, filesystem, database)
 - Export of the samples as JSON and CSV
 - Median evaluation under **Tools → Ladezeit-Profiler**
+- Selectable timer (5/15/30 minutes, 1/3/24 hours or unlimited): measuring switches itself off when it runs out, so it stops using resources
+- Measuring starts automatically on first installation (default timer: 1 hour)
 - Automatic updates via GitHub releases
 
 ## Installation

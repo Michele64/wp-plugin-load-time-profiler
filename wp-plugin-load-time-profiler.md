@@ -1,6 +1,6 @@
 # Plugin-Ladezeit-Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.5.0
+**Version:** 1.6.1
 
 Developer documentation.
 
@@ -26,6 +26,13 @@ Finds out which plugins slow down login, backend or frontend. Created because of
 - Markers on `plugins_loaded`, `after_setup_theme`, `init`, `wp_loaded`, `admin_init`, `shutdown` give the phase analysis.
 - Hook measurement wraps the callbacks of selected hooks (`WRAP_HOOKS`) and attributes them to plugin/theme/core.
 - Samples (median over `max_samples`) are stored in the option `plp_samples`.
+
+## Timer
+
+- Settings `duration` (minutes, 0 = unlimited) and `until` (Unix timestamp). The timer (re)starts when measuring is switched on, the duration changes or it has run out.
+- `PLP_Profiler::maybe_expire()` runs in `boot()`: once `until` has passed it sets `enabled` to 0 and stores `expired_at`, which triggers an admin notice.
+
+- On first activation (no `plp_settings` option yet) `activate()` stores the defaults with `enabled = 1` and `until = now + duration`. Existing installs keep their settings.
 
 ## Updater
 

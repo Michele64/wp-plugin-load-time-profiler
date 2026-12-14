@@ -3,7 +3,7 @@
  * Plugin Name:       Plugin-Ladezeit-Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
  * Description:       Misst pro Plugin, wie lange das Einbinden dauert, und zeigt, wo bei Login und Backend die Zeit verloren geht.
- * Version:           1.5.0
+ * Version:           1.6.1
  * Requires at least: 5.1
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLP_VERSION', '1.5.0' );
+define( 'PLP_VERSION', '1.6.1' );
 define( 'PLP_GITHUB_REPO', 'https://github.com/Michele64/wp-plugin-load-time-profiler/' );
 define( 'PLP_FILE', __FILE__ );
 define( 'PLP_TEXTDOMAIN', 'wp-plugin-load-time-profiler' );
@@ -52,6 +52,8 @@ final class PLP_Profiler {
 	public static function boot() {
 		self::$start = microtime( true );
 		self::$last  = self::$start;
+
+		self::maybe_expire();
 
 		if ( ! self::settings()['enabled'] ) {
 			// Needed even without measuring: secure the load order, provide the admin page.
@@ -87,7 +89,42 @@ final class PLP_Profiler {
 			'types'       => array( 'login', 'admin' ),
 			'max_samples' => 20,
 			'hooks'       => 1,
+			'duration'    => 60, // Timer in minutes, 0 = until switched off manually (since 1.6.0).
+			'until'       => 0,  // Unix timestamp at which measuring stops, 0 = no timer running.
+			'expired_at'  => 0,  // Unix timestamp of the last automatic stop (for the admin notice).
 		);
+	}
+
+	/**
+	 * Selectable timer durations in minutes (0 = unlimited).
+	 *
+	 * @return array<int,string>
+	 */
+	public static function durations() {
+		return array(
+			5    => __( '5 Minuten', PLP_TEXTDOMAIN ),
+			15   => __( '15 Minuten', PLP_TEXTDOMAIN ),
+			30   => __( '30 Minuten', PLP_TEXTDOMAIN ),
+			60   => __( '1 Stunde', PLP_TEXTDOMAIN ),
+			180  => __( '3 Stunden', PLP_TEXTDOMAIN ),
+			1440 => __( '24 Stunden', PLP_TEXTDOMAIN ),
+			0    => __( 'unbegrenzt (bis zum manuellen Ausschalten)', PLP_TEXTDOMAIN ),
+		);
+	}
+
+	/**
+	 * Switches measuring off once the timer has run out, so it stops using resources.
+	 */
+	private static function maybe_expire() {
+		$s = self::settings();
+		if ( empty( $s['enabled'] ) || empty( $s['until'] ) || time() < (int) $s['until'] ) {
+			return;
+		}
+		$s['enabled']    = 0;
+		$s['until']      = 0;
+		$s['expired_at'] = time();
+		update_option( self::OPT_SETTINGS, $s, true );
+		self::$settings = $s;
 	}
 
 	public static function settings() {
@@ -502,7 +539,14 @@ final class PLP_Profiler {
 		$active = get_option( 'active_plugins', array() );
 		$active = self::force_first( $active );
 		update_option( 'active_plugins', $active );
-		add_option( self::OPT_SETTINGS, self::defaults(), '', 'yes' );
+		// First installation (no settings yet): start measuring right away, limited by the default timer.
+		if ( false === get_option( self::OPT_SETTINGS, false ) ) {
+			$first            = self::defaults();
+			$first['enabled'] = 1;
+			$first['until']   = $first['duration'] > 0 ? time() + $first['duration'] * MINUTE_IN_SECONDS : 0;
+			add_option( self::OPT_SETTINGS, $first, '', 'yes' );
+			self::$settings = null;
+		}
 		update_option( self::OPT_VERSION, PLP_VERSION );
 	}
 
@@ -593,16 +637,34 @@ final class PLP_Profiler {
 		$types = isset( $_POST['types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['types'] ) ) : array();
 		$types = array_values( array_intersect( $types, $valid ) );
 
+		$old      = self::settings();
+		$enabled  = empty( $_POST['enabled'] ) ? 0 : 1;
+		$duration = isset( $_POST['duration'] ) ? (int) $_POST['duration'] : (int) $old['duration'];
+		if ( ! array_key_exists( $duration, self::durations() ) ) {
+			$duration = (int) $old['duration'];
+		}
+		// The timer (re)starts when measuring is switched on, the duration changes or it has run out.
+		$until = (int) $old['until'];
+		if ( ! $enabled || 0 === $duration ) {
+			$until = 0;
+		} elseif ( empty( $old['enabled'] ) || $duration !== (int) $old['duration'] || $until <= time() ) {
+			$until = time() + $duration * MINUTE_IN_SECONDS;
+		}
+
 		update_option(
 			self::OPT_SETTINGS,
 			array(
-				'enabled'     => empty( $_POST['enabled'] ) ? 0 : 1,
+				'enabled'     => $enabled,
 				'hooks'       => empty( $_POST['hooks'] ) ? 0 : 1,
 				'types'       => $types,
 				'max_samples' => isset( $_POST['max_samples'] ) ? max( 1, min( 100, (int) $_POST['max_samples'] ) ) : 20,
+				'duration'    => $duration,
+				'until'       => $until,
+				'expired_at'  => 0,
 			),
 			true
 		);
+		self::$settings = null;
 		self::redirect( 'saved' );
 	}
 
@@ -813,6 +875,13 @@ final class PLP_Profiler {
 		echo '<h1>' . esc_html__( 'Plugin-Ladezeit-Profiler', PLP_TEXTDOMAIN ) . ' <small style="font-weight:400;font-size:13px;color:#646970">' .
 			esc_html( sprintf( __( 'Version %s', PLP_TEXTDOMAIN ), PLP_VERSION ) ) . '</small></h1>';
 
+		if ( ! empty( $settings['expired_at'] ) && empty( $settings['enabled'] ) ) {
+			echo '<div class="notice notice-info"><p>' . esc_html( sprintf(
+				/* translators: %s: date and time */
+				__( 'Die Messung wurde automatisch beendet, weil der Timer abgelaufen ist (%s).', PLP_TEXTDOMAIN ),
+				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $settings['expired_at'] )
+			) ) . '</p></div>';
+		}
 		if ( 'saved' === $notice ) {
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Einstellungen gespeichert.', PLP_TEXTDOMAIN ) . '</p></div>';
 		} elseif ( 'reset' === $notice ) {
@@ -837,6 +906,21 @@ final class PLP_Profiler {
 
 		echo '<tr><th scope="row">' . esc_html__( 'Messung aktiv', PLP_TEXTDOMAIN ) . '</th><td><label><input type="checkbox" name="enabled" value="1"' . checked( ! empty( $settings['enabled'] ), true, false ) . '> ' .
 			esc_html__( 'Messungen erfassen, solange diese Option aktiv ist.', PLP_TEXTDOMAIN ) . '</label></td></tr>';
+
+		echo '<tr><th scope="row"><label for="plp-duration">' . esc_html__( 'Messdauer (Timer)', PLP_TEXTDOMAIN ) . '</label></th><td><select id="plp-duration" name="duration">';
+		foreach ( self::durations() as $minutes => $label ) {
+			echo '<option value="' . esc_attr( $minutes ) . '"' . selected( (int) $settings['duration'], $minutes, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select><p class="description">' . esc_html__( 'Der Timer startet beim Einschalten der Messung. Nach Ablauf wird die Messung automatisch ausgeschaltet, damit sie keine Ressourcen mehr verbraucht.', PLP_TEXTDOMAIN ) . '</p>';
+		if ( ! empty( $settings['enabled'] ) && ! empty( $settings['until'] ) ) {
+			echo '<p><strong>' . esc_html( sprintf(
+				/* translators: 1: date and time, 2: remaining time, e.g. "5 mins" */
+				__( 'Timer läuft bis %1$s (noch %2$s).', PLP_TEXTDOMAIN ),
+				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $settings['until'] ),
+				human_time_diff( time(), (int) $settings['until'] )
+			) ) . '</strong></p>';
+		}
+		echo '</td></tr>';
 
 		echo '<tr><th scope="row">' . esc_html__( 'Anfragetypen, die gemessen werden', PLP_TEXTDOMAIN ) . '</th><td>';
 		foreach ( $types as $key => $label ) {

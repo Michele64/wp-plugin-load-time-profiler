@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 
 Måler indlæsningstiden for hvert plugin og viser, hvor tiden går tabt ved login og i backend.
@@ -25,6 +25,12 @@ Opdateringer hentes automatisk via GitHub-repositoriet.
 Ny plugin-mappe og filnavn (wp-plugin-load-time-profiler). Deaktivér og slet det gamle plugin, og aktivér derefter det nye.
 
 == Changelog ==
+= 1.6.1 =
+* Nyt: ved førstegangsinstallation starter målingen automatisk (med standardtimeren på 1 time). Opdateringer bevarer de eksisterende indstillinger uændret.
+
+= 1.6.0 =
+* Nyt: valgfri timer til måling (5/15/30 minutter, 1/3/24 timer eller ubegrænset). Når den udløber, slår målingen sig selv fra og bruger ikke længere ressourcer; en besked i backend viser det.
+
 = 1.5.0 =
 * Nyt: automatiske opdateringer via GitHub-udgivelser (Plugin Update Checker). Valgfri godkendelse med konstanten PLP_GITHUB_TOKEN i wp-config.php.
 * Plugin-URI i headeren peger på GitHub-repositoriet.

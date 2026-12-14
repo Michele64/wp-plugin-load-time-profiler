@@ -1,7 +1,7 @@
 # Danish translation of Plugin-Ladezeit-Profiler (source language: German)
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugin-Ladezeit-Profiler 1.5.0\n"
+"Project-Id-Version: Plugin-Ladezeit-Profiler 1.6.0\n"
 "Last-Translator: Michele Chesi\n"
 "Language: da_DK\n"
 "MIME-Version: 1.0\n"
@@ -293,3 +293,36 @@ msgstr "init-hooks"
 
 msgid "plugins_loaded-Hooks"
 msgstr "plugins_loaded-hooks"
+
+msgid "5 Minuten"
+msgstr "5 minutter"
+
+msgid "15 Minuten"
+msgstr "15 minutter"
+
+msgid "30 Minuten"
+msgstr "30 minutter"
+
+msgid "1 Stunde"
+msgstr "1 time"
+
+msgid "3 Stunden"
+msgstr "3 timer"
+
+msgid "24 Stunden"
+msgstr "24 timer"
+
+msgid "unbegrenzt (bis zum manuellen Ausschalten)"
+msgstr "ubegrænset (indtil den slås fra manuelt)"
+
+msgid "Messdauer (Timer)"
+msgstr "Målevarighed (timer)"
+
+msgid "Der Timer startet beim Einschalten der Messung. Nach Ablauf wird die Messung automatisch ausgeschaltet, damit sie keine Ressourcen mehr verbraucht."
+msgstr "Timeren starter, når målingen slås til. Når den udløber, slås målingen automatisk fra, så den ikke længere bruger ressourcer."
+
+msgid "Timer läuft bis %1$s (noch %2$s)."
+msgstr "Timeren kører indtil %1$s (%2$s tilbage)."
+
+msgid "Die Messung wurde automatisch beendet, weil der Timer abgelaufen ist (%s)."
+msgstr "Målingen blev stoppet automatisk, fordi timeren udløb (%s)."

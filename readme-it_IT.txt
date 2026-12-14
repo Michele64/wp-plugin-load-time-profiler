@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 
 Misura il tempo di caricamento di ogni plugin e mostra dove si perde tempo al login e nel backend.
@@ -25,6 +25,12 @@ Gli aggiornamenti vengono ricevuti automaticamente tramite il repository GitHub.
 Nuova cartella e nuovo nome file del plugin (wp-plugin-load-time-profiler). Disattivare ed eliminare il vecchio plugin, poi attivare quello nuovo.
 
 == Changelog ==
+= 1.6.1 =
+* Novità: alla prima installazione la misurazione parte automaticamente (con il timer predefinito di 1 ora). Gli aggiornamenti lasciano invariate le impostazioni esistenti.
+
+= 1.6.0 =
+* Novità: timer selezionabile per la misurazione (5/15/30 minuti, 1/3/24 ore o illimitato). Allo scadere la misurazione si disattiva da sola e non consuma più risorse; un avviso nel backend lo segnala.
+
 = 1.5.0 =
 * Novità: aggiornamenti automatici tramite le release di GitHub (Plugin Update Checker). Autenticazione opzionale con la costante PLP_GITHUB_TOKEN in wp-config.php.
 * L'URI del plugin nell'intestazione punta al repository GitHub.

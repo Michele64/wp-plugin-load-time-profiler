@@ -1,7 +1,7 @@
 # French translation of Plugin-Ladezeit-Profiler (source language: German)
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugin-Ladezeit-Profiler 1.5.0\n"
+"Project-Id-Version: Plugin-Ladezeit-Profiler 1.6.0\n"
 "Last-Translator: Michele Chesi\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
@@ -293,3 +293,36 @@ msgstr "Hooks init"
 
 msgid "plugins_loaded-Hooks"
 msgstr "Hooks plugins_loaded"
+
+msgid "5 Minuten"
+msgstr "5 minutes"
+
+msgid "15 Minuten"
+msgstr "15 minutes"
+
+msgid "30 Minuten"
+msgstr "30 minutes"
+
+msgid "1 Stunde"
+msgstr "1 heure"
+
+msgid "3 Stunden"
+msgstr "3 heures"
+
+msgid "24 Stunden"
+msgstr "24 heures"
+
+msgid "unbegrenzt (bis zum manuellen Ausschalten)"
+msgstr "illimité (jusqu'à l'arrêt manuel)"
+
+msgid "Messdauer (Timer)"
+msgstr "Durée de la mesure (minuteur)"
+
+msgid "Der Timer startet beim Einschalten der Messung. Nach Ablauf wird die Messung automatisch ausgeschaltet, damit sie keine Ressourcen mehr verbraucht."
+msgstr "Le minuteur démarre lorsque la mesure est activée. À son expiration, la mesure est désactivée automatiquement afin de ne plus consommer de ressources."
+
+msgid "Timer läuft bis %1$s (noch %2$s)."
+msgstr "Le minuteur est actif jusqu'à %1$s (%2$s restantes)."
+
+msgid "Die Messung wurde automatisch beendet, weil der Timer abgelaufen ist (%s)."
+msgstr "La mesure a été arrêtée automatiquement car le minuteur a expiré (%s)."

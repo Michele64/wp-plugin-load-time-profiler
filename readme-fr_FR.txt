@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 
 Mesure le temps de chargement de chaque extension et montre où le temps est perdu à la connexion et dans l'administration.
@@ -25,6 +25,12 @@ Les mises à jour sont récupérées automatiquement via le dépôt GitHub.
 Nouveau dossier et nouveau nom de fichier (wp-plugin-load-time-profiler). Désactiver et supprimer l'ancienne extension, puis activer la nouvelle.
 
 == Changelog ==
+= 1.6.1 =
+* Nouveau : lors de la première installation, la mesure démarre automatiquement (avec le minuteur par défaut d'1 heure). Les mises à jour conservent les réglages existants.
+
+= 1.6.0 =
+* Nouveau : minuteur sélectionnable pour la mesure (5/15/30 minutes, 1/3/24 heures ou illimité). À l'expiration, la mesure se désactive d'elle-même et ne consomme plus de ressources ; un avis dans l'administration l'indique.
+
 = 1.5.0 =
 * Nouveau : mises à jour automatiques via les versions GitHub (Plugin Update Checker). Authentification facultative avec la constante PLP_GITHUB_TOKEN dans wp-config.php.
 * L'URI de l'extension dans l'en-tête pointe vers le dépôt GitHub.
