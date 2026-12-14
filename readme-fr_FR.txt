@@ -1,0 +1,32 @@
+=== Plugin-Ladezeit-Profiler ===
+Contributors: michelechesi
+Requires at least: 5.1
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.5.0
+License: GPLv2 or later
+
+Mesure le temps de chargement de chaque extension et montre où le temps est perdu à la connexion et dans l'administration.
+
+== Description ==
+À l'activation, l'extension se place en première position dans l'ordre de chargement et mesure, via le hook plugin_loaded, le temps de chargement de chaque extension (y compris le nombre de fichiers PHP inclus). Une requête est en outre décomposée en phases (avant les extensions, plugins_loaded, thème, init, wp_loaded, admin_init, reste). La médiane des mesures enregistrées est affichée sous Outils → Ladezeit-Profiler. Autres fonctions : mesure des hooks par extension, état d'OPcache, benchmark du serveur (CPU, système de fichiers, base de données) et export en JSON/CSV.
+
+== Installation ==
+
+1. Télécharger le dernier fichier ZIP depuis le [dépôt GitHub](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
+2. Le téléverser via Extensions → Ajouter → Téléverser une extension, puis l'activer
+3. Activer la mesure sous Outils → Ladezeit-Profiler
+
+Les mises à jour sont récupérées automatiquement via le dépôt GitHub.
+
+== Upgrade Notice ==
+
+= 1.5.0 =
+Nouveau dossier et nouveau nom de fichier (wp-plugin-load-time-profiler). Désactiver et supprimer l'ancienne extension, puis activer la nouvelle.
+
+== Changelog ==
+= 1.5.0 =
+* Nouveau : mises à jour automatiques via les versions GitHub (Plugin Update Checker). Authentification facultative avec la constante PLP_GITHUB_TOKEN dans wp-config.php.
+* L'URI de l'extension dans l'en-tête pointe vers le dépôt GitHub.
+* Renommée avec le slug anglais wp-plugin-load-time-profiler (dossier, fichier, text domain, page d'administration). Le nom affiché reste en allemand.
+* Fichiers readme localisés (en_US, da_DK, it_IT, fr_FR) pour la fenêtre « Afficher les détails ».

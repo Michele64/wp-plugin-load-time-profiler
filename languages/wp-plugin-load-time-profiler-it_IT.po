@@ -1,0 +1,295 @@
+# Italian translation of Plugin-Ladezeit-Profiler (source language: German)
+msgid ""
+msgstr ""
+"Project-Id-Version: Plugin-Ladezeit-Profiler 1.5.0\n"
+"Last-Translator: Michele Chesi\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "AJAX"
+msgstr "AJAX"
+
+msgid "Alle"
+msgstr "Tutti"
+
+msgid "Als CSV exportieren (Plugins)"
+msgstr "Esporta come CSV (plugin)"
+
+msgid "Als JSON exportieren (alle Daten)"
+msgstr "Esporta come JSON (tutti i dati)"
+
+msgid "Anfragetypen, die gemessen werden"
+msgstr "Tipi di richiesta da misurare"
+
+msgid "Anteil"
+msgstr "Quota"
+
+msgid "Anzahl Messungen: %d"
+msgstr "Numero di misurazioni: %d"
+
+msgid "Auswertung"
+msgstr "Risultati"
+
+msgid "Backend"
+msgstr "Backend"
+
+msgid "Benchmark starten"
+msgstr "Avvia benchmark"
+
+msgid "Berechtigung fehlt."
+msgstr "Permesso mancante."
+
+msgid "Bewertung"
+msgstr "Valutazione"
+
+msgid "Bis wp_loaded"
+msgstr "Fino a wp_loaded"
+
+msgid "Cron"
+msgstr "Cron"
+
+msgid "Dateien (Ø)"
+msgstr "File (media)"
+
+msgid "Dateien lesen (300 Dateien)"
+msgstr "Lettura dei file (300 file)"
+
+msgid "Dateien prüfen (stat)"
+msgstr "Controllo dei file (stat)"
+
+msgid "Datenbank-Roundtrip (30 × SELECT 1)"
+msgstr "Round trip del database (30 × SELECT 1)"
+
+msgid "Datenbankabfragen (Median): %s"
+msgstr "Query al database (mediana): %s"
+
+msgid "Der Cache war voll. Erhöhe opcache.memory_consumption oder opcache.max_accelerated_files."
+msgstr "La cache era piena. Aumenta opcache.memory_consumption o opcache.max_accelerated_files."
+
+msgid "Der Cache-Speicher ist fast voll. Erhöhe opcache.memory_consumption."
+msgstr "La memoria della cache è quasi piena. Aumenta opcache.memory_consumption."
+
+msgid "Der OPcache-Status kann nicht abgerufen werden (z. B. wegen opcache.restrict_api oder weil OPcache für diese Anfrage nicht aktiv ist)."
+msgstr "Impossibile recuperare lo stato di OPcache (ad es. a causa di opcache.restrict_api o perché OPcache non è attivo per questa richiesta)."
+
+msgid "Der Status gilt für den PHP-Prozess-Pool, in dem diese Seite läuft."
+msgstr "Lo stato si riferisce al pool di processi PHP in cui viene eseguita questa pagina."
+
+msgid "Die OPcache-Erweiterung ist in diesem PHP-Prozess nicht geladen. PHP kompiliert dann bei jeder Anfrage alle Plugin-Dateien neu. Das ist bei vielen Plugins sehr langsam. Bitte den Hoster, OPcache zu aktivieren."
+msgstr "L'estensione OPcache non è caricata in questo processo PHP. PHP ricompila quindi tutti i file dei plugin a ogni richiesta, il che è molto lento con molti plugin. Chiedi al provider di attivare OPcache."
+
+msgid "Die Richtwerte sind grobe Erfahrungswerte. Wiederhole den Test zu verschiedenen Tageszeiten. Sind Dateizugriffe langsam, liegt es am Speicher des Hosters und nicht an WordPress oder den Plugins."
+msgstr "I valori di riferimento sono indicativi. Ripeti il test a orari diversi della giornata. Se l'accesso ai file è lento, la causa è lo storage dell'hosting e non WordPress o i plugin."
+
+msgid "Die SAPI cgi-fcgi bzw. cgi bedeutet meist, dass kein dauerhafter PHP-Prozess läuft. OPcache bringt dann kaum etwas."
+msgstr "La SAPI cgi-fcgi o cgi di solito significa che non è in esecuzione un processo PHP persistente. OPcache serve quindi a poco."
+
+msgid "Die Trefferquote ist niedrig. Der Cache wird häufig neu gefüllt."
+msgstr "Il tasso di successo è basso. La cache viene riempita di frequente."
+
+msgid "Die maximale Anzahl an Skripten ist fast erreicht. Erhöhe opcache.max_accelerated_files."
+msgstr "Il numero massimo di script è quasi raggiunto. Aumenta opcache.max_accelerated_files."
+
+msgid "Dieses Plugin ist nicht an erster Stelle der Ladereihenfolge. Plugins, die davor geladen werden, werden nicht erfasst. Deaktiviere und aktiviere es erneut."
+msgstr "Questo plugin non è al primo posto nell'ordine di caricamento. I plugin caricati prima non vengono rilevati. Disattivalo e riattivalo."
+
+msgid "Eingebundene PHP-Dateien (Median): %s"
+msgstr "File PHP inclusi (mediana): %s"
+
+msgid "Einstellungen"
+msgstr "Impostazioni"
+
+msgid "Einstellungen gespeichert."
+msgstr "Impostazioni salvate."
+
+msgid "Export"
+msgstr "Esporta"
+
+msgid "Frontend"
+msgstr "Frontend"
+
+msgid "Gecachte Skripte"
+msgstr "Script in cache"
+
+msgid "Gesamt"
+msgstr "Totale"
+
+msgid "Gesamt (ms)"
+msgstr "Totale (ms)"
+
+msgid "Hinweis: Die Messung umfasst nur das Einbinden der Plugin-Dateien (plugin_loaded). Zeit, die Plugins später in Hooks verbrauchen, steckt in den Phasen oben."
+msgstr "Nota: la misurazione riguarda solo l'inclusione dei file dei plugin (plugin_loaded). Il tempo che i plugin impiegano più tardi negli hook è incluso nelle fasi sopra."
+
+msgid "Hook-Messung"
+msgstr "Misurazione degli hook"
+
+msgid "Hook-Zeit (ms)"
+msgstr "Tempo negli hook (ms)"
+
+msgid "Hook-Zeit pro Plugin (Median)"
+msgstr "Tempo negli hook per plugin (mediana)"
+
+msgid "Ja"
+msgstr "Sì"
+
+msgid "Ladezeit pro Plugin (Median)"
+msgstr "Tempo di caricamento per plugin (mediana)"
+
+msgid "Ladezeit-Profiler"
+msgstr "Profilatore di caricamento"
+
+msgid "Langsam"
+msgstr "Lento"
+
+msgid "Login (wp-login.php)"
+msgstr "Login (wp-login.php)"
+
+msgid "Maximale Anzahl gespeicherter Messungen"
+msgstr "Numero massimo di misurazioni salvate"
+
+msgid "Maximum (ms)"
+msgstr "Massimo (ms)"
+
+msgid "Median (ms)"
+msgstr "Mediana (ms)"
+
+msgid "Messung aktiv"
+msgstr "Misurazione attiva"
+
+msgid "Messungen"
+msgstr "Misurazioni"
+
+msgid "Messungen erfassen, solange diese Option aktiv ist."
+msgstr "Registra le misurazioni finché questa opzione è attiva."
+
+msgid "Messungen gelöscht."
+msgstr "Misurazioni eliminate."
+
+msgid "Messungen zurücksetzen"
+msgstr "Reimposta misurazioni"
+
+msgid "Misst CPU, Dateisystem und Datenbank des Servers. Die Messung dauert wenige Sekunden."
+msgstr "Misura CPU, file system e database del server. Il test dura pochi secondi."
+
+msgid "Nein"
+msgstr "No"
+
+msgid "Neustarts wegen vollem Cache"
+msgstr "Riavvii per cache piena"
+
+msgid "Noch keine Hook-Daten. Aktiviere die Hook-Messung und lade eine Seite neu."
+msgstr "Nessun dato sugli hook. Attiva la misurazione degli hook e ricarica una pagina."
+
+msgid "Noch keine Messungen vorhanden. Aktiviere die Messung und rufe wp-login.php oder das Backend auf."
+msgstr "Nessuna misurazione disponibile. Attiva la misurazione e apri wp-login.php o il backend."
+
+msgid "OPcache ist aktiv und arbeitet unauffällig."
+msgstr "OPcache è attivo e non mostra anomalie."
+
+msgid "OPcache ist geladen und eingeschaltet, aber die Statusabfrage ist für WordPress gesperrt (disable_functions). Ob der Cache wirkt, lässt sich so nicht prüfen."
+msgstr "OPcache è caricato e attivo, ma la richiesta di stato è bloccata per WordPress (disable_functions). In questo modo non è possibile verificare se la cache funziona."
+
+msgid "OPcache ist in der Konfiguration ausgeschaltet (opcache.enable ist aus)."
+msgstr "OPcache è disattivato nella configurazione (opcache.enable è disattivato)."
+
+msgid "OPcache ist nicht verfügbar oder deaktiviert. PHP kompiliert dann bei jeder Anfrage alle Plugin-Dateien neu. Das ist bei vielen Plugins sehr langsam. Bitte den Hoster, OPcache zu aktivieren."
+msgstr "OPcache non è disponibile o è disattivato. PHP ricompila quindi tutti i file dei plugin a ogni richiesta, il che è molto lento con molti plugin. Chiedi al provider di attivare OPcache."
+
+msgid "OPcache-Erweiterung geladen"
+msgstr "Estensione OPcache caricata"
+
+msgid "OPcache-Status"
+msgstr "Stato di OPcache"
+
+msgid "PHP-Schnittstelle (SAPI)"
+msgstr "Interfaccia PHP (SAPI)"
+
+msgid "PHP-Version"
+msgstr "Versione PHP"
+
+msgid "Phase"
+msgstr "Fase"
+
+msgid "Plugin"
+msgstr "Plugin"
+
+msgid "Plugin-Dateien laden"
+msgstr "Caricamento dei file dei plugin"
+
+msgid "Plugin-Ladezeit-Profiler"
+msgstr "Profilatore tempo di caricamento plugin"
+
+msgid "Pro Vorgang (ms)"
+msgstr "Per operazione (ms)"
+
+msgid "Rechenleistung (200.000 × md5)"
+msgstr "Prestazioni CPU (200.000 × md5)"
+
+msgid "Rest bis shutdown"
+msgstr "Resto fino a shutdown"
+
+msgid "Server-Benchmark"
+msgstr "Benchmark del server"
+
+msgid "Sonstige"
+msgstr "Altro"
+
+msgid "Speicher belegt"
+msgstr "Memoria utilizzata"
+
+msgid "Speichern"
+msgstr "Salva"
+
+msgid "Spitzen-Speicher (Median): %s MB"
+msgstr "Memoria di picco (mediana): %s MB"
+
+msgid "Statusabfrage gesperrt"
+msgstr "Richiesta di stato bloccata"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Theme laden"
+msgstr "Caricamento del tema"
+
+msgid "Trefferquote"
+msgstr "Tasso di successo"
+
+msgid "Unauffällig"
+msgstr "Nella norma"
+
+msgid "Version %s"
+msgstr "Versione %s"
+
+msgid "Verzeichnisse durchlaufen (%d PHP-Dateien)"
+msgstr "Scansione delle cartelle (%d file PHP)"
+
+msgid "Vor den Plugins (PHP, WordPress-Kern, MU-Plugins)"
+msgstr "Prima dei plugin (PHP, core di WordPress, plugin MU)"
+
+msgid "WordPress-Kern"
+msgstr "Core di WordPress"
+
+msgid "Zeit (ms)"
+msgstr "Tempo (ms)"
+
+msgid "Zeit pro Plugin in Hooks messen (init, plugins_loaded, admin_init usw.)"
+msgstr "Misura il tempo per plugin negli hook (init, plugins_loaded, admin_init ecc.)"
+
+msgid "Zeiten in ms, Median aus %d Messungen. Gemessen wird die gesamte Laufzeit der Hook-Funktionen, die ein Plugin registriert hat (inklusive darin ausgelöster Hooks). Funktionen unter 1 ms werden nicht gespeichert."
+msgstr "Tempi in ms, mediana di %d misurazioni. Viene misurato il tempo di esecuzione complessivo delle funzioni hook registrate da un plugin (inclusi gli hook attivati al loro interno). Le funzioni sotto 1 ms non vengono salvate."
+
+msgid "Zeitverteilung einer Anfrage (Median)"
+msgstr "Distribuzione del tempo di una richiesta (mediana)"
+
+msgid "admin_init-Hooks"
+msgstr "hook admin_init"
+
+msgid "init-Hooks"
+msgstr "hook init"
+
+msgid "plugins_loaded-Hooks"
+msgstr "hook plugins_loaded"

@@ -1,0 +1,32 @@
+=== Plugin-Ladezeit-Profiler ===
+Contributors: michelechesi
+Requires at least: 5.1
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.5.0
+License: GPLv2 or later
+
+Måler indlæsningstiden for hvert plugin og viser, hvor tiden går tabt ved login og i backend.
+
+== Description ==
+Ved aktivering placerer pluginet sig først i indlæsningsrækkefølgen og måler via hooket plugin_loaded, hvor lang tid hvert plugin tager at indlæse (inkl. antal inkluderede PHP-filer). En forespørgsel opdeles desuden i faser (før plugins, plugins_loaded, tema, init, wp_loaded, admin_init, resten). Medianen af de gemte målinger vises under Værktøjer → Ladezeit-Profiler. Yderligere funktioner: hook-måling pr. plugin, OPcache-status, serverbenchmark (CPU, filsystem, database) og eksport som JSON/CSV.
+
+== Installation ==
+
+1. Download den nyeste ZIP-fil fra [GitHub-repositoriet](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
+2. Upload den under Plugins → Tilføj nyt → Upload plugin, og aktivér den
+3. Slå måling til under Værktøjer → Ladezeit-Profiler
+
+Opdateringer hentes automatisk via GitHub-repositoriet.
+
+== Upgrade Notice ==
+
+= 1.5.0 =
+Ny plugin-mappe og filnavn (wp-plugin-load-time-profiler). Deaktivér og slet det gamle plugin, og aktivér derefter det nye.
+
+== Changelog ==
+= 1.5.0 =
+* Nyt: automatiske opdateringer via GitHub-udgivelser (Plugin Update Checker). Valgfri godkendelse med konstanten PLP_GITHUB_TOKEN i wp-config.php.
+* Plugin-URI i headeren peger på GitHub-repositoriet.
+* Omdøbt til den engelske slug wp-plugin-load-time-profiler (mappe, fil, tekstdomæne, adminside). Visningsnavnet forbliver tysk.
+* Lokaliserede readme-filer (en_US, da_DK, it_IT, fr_FR) til popup'en "Vis detaljer".

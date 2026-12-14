@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.mo binary
+
+# Keep out of the release archive
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/wp-plugin-load-time-profiler.md export-ignore
+/release.sh export-ignore

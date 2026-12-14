@@ -1,0 +1,32 @@
+=== Plugin-Ladezeit-Profiler ===
+Contributors: michelechesi
+Requires at least: 5.1
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.5.0
+License: GPLv2 or later
+
+Measures the load time of each plugin and shows where time is lost on login and in the backend.
+
+== Description ==
+On activation the plugin moves itself to the first position in the load order and uses the plugin_loaded hook to measure how long each plugin takes to load (including the number of PHP files included). A request is also broken down into phases (before plugins, plugins_loaded, theme, init, wp_loaded, admin_init, rest). The median over the stored samples is shown under Tools → Ladezeit-Profiler. Further features: per-plugin hook measurement, OPcache status, server benchmark (CPU, filesystem, database) and export as JSON/CSV.
+
+== Installation ==
+
+1. Download the latest ZIP from the [GitHub repository](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
+2. Upload it under Plugins → Add New → Upload Plugin and activate it
+3. Switch measuring on under Tools → Ladezeit-Profiler
+
+Updates are delivered automatically via the GitHub repository.
+
+== Upgrade Notice ==
+
+= 1.5.0 =
+New plugin folder and file name (wp-plugin-load-time-profiler). Deactivate and delete the old plugin, then activate the new one.
+
+== Changelog ==
+= 1.5.0 =
+* New: automatic updates via GitHub releases (Plugin Update Checker). Optionally authenticate with the PLP_GITHUB_TOKEN constant in wp-config.php.
+* Plugin URI in the header points to the GitHub repository.
+* Renamed to the English slug wp-plugin-load-time-profiler (folder, file, text domain, admin page). The display name stays German.
+* Localized readme files (en_US, da_DK, it_IT, fr_FR) for the "View details" popup.
