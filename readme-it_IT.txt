@@ -1,21 +1,21 @@
-=== Plugin-Ladezeit-Profiler ===
+=== Profilatore tempo di caricamento plugin ===
 Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 
 Misura il tempo di caricamento di ogni plugin e mostra dove si perde tempo al login e nel backend.
 
 == Description ==
-All'attivazione il plugin si posiziona per primo nell'ordine di caricamento e, tramite l'hook plugin_loaded, misura quanto tempo richiede il caricamento di ogni plugin (incluso il numero di file PHP inclusi). Inoltre una richiesta viene suddivisa in fasi (prima dei plugin, plugins_loaded, tema, init, wp_loaded, admin_init, resto). La mediana delle misurazioni salvate viene mostrata in Strumenti → Ladezeit-Profiler. Altre funzioni: misurazione degli hook per plugin, stato di OPcache, benchmark del server (CPU, file system, database) ed esportazione in JSON/CSV.
+All'attivazione il plugin si posiziona per primo nell'ordine di caricamento e, tramite l'hook plugin_loaded, misura quanto tempo richiede il caricamento di ogni plugin (incluso il numero di file PHP inclusi). Inoltre una richiesta viene suddivisa in fasi (prima dei plugin, plugins_loaded, tema, init, wp_loaded, admin_init, resto). La mediana delle misurazioni salvate viene mostrata in Strumenti → Profilatore di caricamento. Altre funzioni: misurazione degli hook per plugin, stato di OPcache, benchmark del server (CPU, file system, database) ed esportazione in JSON/CSV.
 
 == Installation ==
 
 1. Scaricare l'ultimo file ZIP dal [repository GitHub](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
 2. Caricarlo in Plugin → Aggiungi nuovo → Carica plugin e attivarlo
-3. Attivare la misurazione in Strumenti → Ladezeit-Profiler
+3. Attivare la misurazione in Strumenti → Profilatore di caricamento
 
 Gli aggiornamenti vengono ricevuti automaticamente tramite il repository GitHub.
 
@@ -25,6 +25,9 @@ Gli aggiornamenti vengono ricevuti automaticamente tramite il repository GitHub.
 Nuova cartella e nuovo nome file del plugin (wp-plugin-load-time-profiler). Disattivare ed eliminare il vecchio plugin, poi attivare quello nuovo.
 
 == Changelog ==
+= 1.6.2 =
+* La lingua di origine è ora l'inglese (nome visualizzato: Plugin Load Time Profiler); il tedesco è incluso come traduzione (de_DE). I segnaposto OPcache sono ora traducibili.
+
 = 1.6.1 =
 * Novità: alla prima installazione la misurazione parte automaticamente (con il timer predefinito di 1 ora). Gli aggiornamenti lasciano invariate le impostazioni esistenti.
 

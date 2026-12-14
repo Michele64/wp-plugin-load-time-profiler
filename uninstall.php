@@ -1,6 +1,6 @@
 <?php
 /**
- * Aufräumen beim Löschen des Plugins.
+ * Cleanup when the plugin is deleted.
  */
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;

@@ -1,8 +1,8 @@
-# Plugin-Ladezeit-Profiler (wp-plugin-load-time-profiler)
+# Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.1
+**Version:** 1.6.2
 
-WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is German by default (source language) and ships with English, Danish, Italian and French translations.
+WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is English by default (source language) and ships with German, Danish, Italian and French translations.
 
 ## Features
 
@@ -12,7 +12,7 @@ WordPress plugin that measures how long each plugin takes to load and shows wher
 - OPcache status and ini values
 - Server benchmark (CPU, filesystem, database)
 - Export of the samples as JSON and CSV
-- Median evaluation under **Tools → Ladezeit-Profiler**
+- Median evaluation under **Tools → Load Time Profiler**
 - Selectable timer (5/15/30 minutes, 1/3/24 hours or unlimited): measuring switches itself off when it runs out, so it stops using resources
 - Measuring starts automatically on first installation (default timer: 1 hour)
 - Automatic updates via GitHub releases
@@ -21,7 +21,7 @@ WordPress plugin that measures how long each plugin takes to load and shows wher
 
 1. Download the ZIP from the latest [release](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
 2. Upload it under **Plugins → Add New → Upload Plugin** and activate it
-3. Switch measuring on under **Tools → Ladezeit-Profiler**
+3. Switch measuring on under **Tools → Load Time Profiler**
 
 On activation the plugin moves itself to the first position in the load order.
 
@@ -35,7 +35,7 @@ define( 'PLP_GITHUB_TOKEN', 'github_pat_...' );
 
 ## Translations
 
-German (source language), English, Danish, Italian, French. The "View details" popup uses `readme-<locale>.txt` when available (`readme.txt` is the German default).
+English (source language), German, Danish, Italian, French. The "View details" popup uses `readme-<locale>.txt` when available (`readme.txt` is the English default).
 
 ## Versioning
 

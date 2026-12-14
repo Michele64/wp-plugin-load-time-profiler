@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Plugin-Ladezeit-Profiler
+ * Plugin Name:       Plugin Load Time Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
- * Description:       Misst pro Plugin, wie lange das Einbinden dauert, und zeigt, wo bei Login und Backend die Zeit verloren geht.
- * Version:           1.6.1
+ * Description:       Measures the load time of each plugin and shows where time is lost on login and in the backend.
+ * Version:           1.6.2
  * Requires at least: 5.1
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLP_VERSION', '1.6.1' );
+define( 'PLP_VERSION', '1.6.2' );
 define( 'PLP_GITHUB_REPO', 'https://github.com/Michele64/wp-plugin-load-time-profiler/' );
 define( 'PLP_FILE', __FILE__ );
 define( 'PLP_TEXTDOMAIN', 'wp-plugin-load-time-profiler' );
@@ -102,13 +102,13 @@ final class PLP_Profiler {
 	 */
 	public static function durations() {
 		return array(
-			5    => __( '5 Minuten', PLP_TEXTDOMAIN ),
-			15   => __( '15 Minuten', PLP_TEXTDOMAIN ),
-			30   => __( '30 Minuten', PLP_TEXTDOMAIN ),
-			60   => __( '1 Stunde', PLP_TEXTDOMAIN ),
-			180  => __( '3 Stunden', PLP_TEXTDOMAIN ),
-			1440 => __( '24 Stunden', PLP_TEXTDOMAIN ),
-			0    => __( 'unbegrenzt (bis zum manuellen Ausschalten)', PLP_TEXTDOMAIN ),
+			5    => __( '5 minutes', PLP_TEXTDOMAIN ),
+			15   => __( '15 minutes', PLP_TEXTDOMAIN ),
+			30   => __( '30 minutes', PLP_TEXTDOMAIN ),
+			60   => __( '1 hour', PLP_TEXTDOMAIN ),
+			180  => __( '3 hours', PLP_TEXTDOMAIN ),
+			1440 => __( '24 hours', PLP_TEXTDOMAIN ),
+			0    => __( 'unlimited (until switched off manually)', PLP_TEXTDOMAIN ),
 		);
 	}
 
@@ -316,10 +316,10 @@ final class PLP_Profiler {
 
 	public static function label_display( $label ) {
 		if ( '@core' === $label ) {
-			return __( 'WordPress-Kern', PLP_TEXTDOMAIN );
+			return __( 'WordPress core', PLP_TEXTDOMAIN );
 		}
 		if ( '@other' === $label ) {
-			return __( 'Sonstige', PLP_TEXTDOMAIN );
+			return __( 'Other', PLP_TEXTDOMAIN );
 		}
 		return $label;
 	}
@@ -401,10 +401,10 @@ final class PLP_Profiler {
 	}
 
 	private static function render_hooks( array $samples ) {
-		echo '<h3>' . esc_html__( 'Hook-Zeit pro Plugin (Median)', PLP_TEXTDOMAIN ) . '</h3>';
+		echo '<h3>' . esc_html__( 'Hook time per plugin (median)', PLP_TEXTDOMAIN ) . '</h3>';
 		$agg = self::hooks_aggregate( $samples );
 		if ( empty( $agg['rows'] ) ) {
-			echo '<p>' . esc_html__( 'Noch keine Hook-Daten. Aktiviere die Hook-Messung und lade eine Seite neu.', PLP_TEXTDOMAIN ) . '</p>';
+			echo '<p>' . esc_html__( 'No hook data yet. Enable hook measurement and reload a page.', PLP_TEXTDOMAIN ) . '</p>';
 			return;
 		}
 
@@ -412,7 +412,7 @@ final class PLP_Profiler {
 		foreach ( $agg['hooks'] as $hook ) {
 			echo '<th><code>' . esc_html( $hook ) . '</code></th>';
 		}
-		echo '<th>' . esc_html__( 'Gesamt', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
+		echo '<th>' . esc_html__( 'Total', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
 
 		$count = 0;
 		foreach ( $agg['rows'] as $label => $r ) {
@@ -428,7 +428,7 @@ final class PLP_Profiler {
 		}
 		echo '</tbody></table>';
 		echo '<p class="description" style="max-width:1100px">' .
-			esc_html( sprintf( __( 'Zeiten in ms, Median aus %d Messungen. Gemessen wird die gesamte Laufzeit der Hook-Funktionen, die ein Plugin registriert hat (inklusive darin ausgelöster Hooks). Funktionen unter 1 ms werden nicht gespeichert.', PLP_TEXTDOMAIN ), $agg['samples'] ) ) .
+			esc_html( sprintf( __( 'Times in ms, median of %d measurements. The total runtime of the hook functions registered by a plugin is measured (including hooks triggered within them). Functions under 1 ms are not stored.', PLP_TEXTDOMAIN ), $agg['samples'] ) ) .
 			'</p>';
 	}
 
@@ -575,11 +575,11 @@ final class PLP_Profiler {
 	}
 
 	/**
-	 * Loads the bundled translation (German is the source language).
+	 * Loads the bundled translation (English is the source language).
 	 */
 	public static function load_textdomain() {
 		$map    = array(
-			'en' => 'en_US',
+			'de' => 'de_DE',
 			'da' => 'da_DK',
 			'it' => 'it_IT',
 			'fr' => 'fr_FR',
@@ -608,14 +608,14 @@ final class PLP_Profiler {
 
 	public static function action_links( $links ) {
 		$url = admin_url( 'tools.php?page=wp-plugin-load-time-profiler' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Auswertung', PLP_TEXTDOMAIN ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Results', PLP_TEXTDOMAIN ) . '</a>' );
 		return $links;
 	}
 
 	public static function add_menu() {
 		add_management_page(
-			__( 'Plugin-Ladezeit-Profiler', PLP_TEXTDOMAIN ),
-			__( 'Ladezeit-Profiler', PLP_TEXTDOMAIN ),
+			__( 'Plugin Load Time Profiler', PLP_TEXTDOMAIN ),
+			__( 'Load Time Profiler', PLP_TEXTDOMAIN ),
 			'manage_options',
 			'wp-plugin-load-time-profiler',
 			array( __CLASS__, 'render_page' )
@@ -629,7 +629,7 @@ final class PLP_Profiler {
 
 	public static function handle_save() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Berechtigung fehlt.', PLP_TEXTDOMAIN ) );
+			wp_die( esc_html__( 'You do not have permission.', PLP_TEXTDOMAIN ) );
 		}
 		check_admin_referer( 'plp_save' );
 
@@ -670,7 +670,7 @@ final class PLP_Profiler {
 
 	public static function handle_reset() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Berechtigung fehlt.', PLP_TEXTDOMAIN ) );
+			wp_die( esc_html__( 'You do not have permission.', PLP_TEXTDOMAIN ) );
 		}
 		check_admin_referer( 'plp_reset' );
 		delete_option( self::OPT_SAMPLES );
@@ -782,7 +782,7 @@ final class PLP_Profiler {
 	 */
 	public static function handle_export() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Berechtigung fehlt.', PLP_TEXTDOMAIN ) );
+			wp_die( esc_html__( 'You do not have permission.', PLP_TEXTDOMAIN ) );
 		}
 		check_admin_referer( 'plp_export' );
 
@@ -804,8 +804,8 @@ final class PLP_Profiler {
 			header( 'Content-Type: text/csv; charset=utf-8' );
 			header( 'Content-Disposition: attachment; filename="' . $name . '.csv"' );
 			$out = fopen( 'php://output', 'w' );
-			fwrite( $out, "\xEF\xBB\xBF" ); // UTF-8-BOM für Excel.
-			fputcsv( $out, array( __( 'Plugin', PLP_TEXTDOMAIN ), __( 'Median (ms)', PLP_TEXTDOMAIN ), __( 'Maximum (ms)', PLP_TEXTDOMAIN ), __( 'Dateien (Ø)', PLP_TEXTDOMAIN ), __( 'Messungen', PLP_TEXTDOMAIN ), __( 'Hook-Zeit (ms)', PLP_TEXTDOMAIN ) ), ';' );
+			fwrite( $out, "\xEF\xBB\xBF" ); // UTF-8 BOM for Excel.
+			fputcsv( $out, array( __( 'Plugin', PLP_TEXTDOMAIN ), __( 'Median (ms)', PLP_TEXTDOMAIN ), __( 'Maximum (ms)', PLP_TEXTDOMAIN ), __( 'Files (avg.)', PLP_TEXTDOMAIN ), __( 'Measurements', PLP_TEXTDOMAIN ), __( 'Hook time (ms)', PLP_TEXTDOMAIN ) ), ';' );
 			$hk = $agg['hooks']['rows'];
 			foreach ( $agg['plugins'] as $p ) {
 				$lbl = false !== strpos( $p['plugin'], '/' ) ? strtok( $p['plugin'], '/' ) : $p['plugin'];
@@ -847,7 +847,7 @@ final class PLP_Profiler {
 
 	public static function render_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Berechtigung fehlt.', PLP_TEXTDOMAIN ) );
+			wp_die( esc_html__( 'You do not have permission.', PLP_TEXTDOMAIN ) );
 		}
 
 		$settings = self::settings();
@@ -872,25 +872,25 @@ final class PLP_Profiler {
 		$notice = isset( $_GET['plp_notice'] ) ? sanitize_key( wp_unslash( $_GET['plp_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Plugin-Ladezeit-Profiler', PLP_TEXTDOMAIN ) . ' <small style="font-weight:400;font-size:13px;color:#646970">' .
+		echo '<h1>' . esc_html__( 'Plugin Load Time Profiler', PLP_TEXTDOMAIN ) . ' <small style="font-weight:400;font-size:13px;color:#646970">' .
 			esc_html( sprintf( __( 'Version %s', PLP_TEXTDOMAIN ), PLP_VERSION ) ) . '</small></h1>';
 
 		if ( ! empty( $settings['expired_at'] ) && empty( $settings['enabled'] ) ) {
 			echo '<div class="notice notice-info"><p>' . esc_html( sprintf(
 				/* translators: %s: date and time */
-				__( 'Die Messung wurde automatisch beendet, weil der Timer abgelaufen ist (%s).', PLP_TEXTDOMAIN ),
+				__( 'Measuring was stopped automatically because the timer ran out (%s).', PLP_TEXTDOMAIN ),
 				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $settings['expired_at'] )
 			) ) . '</p></div>';
 		}
 		if ( 'saved' === $notice ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Einstellungen gespeichert.', PLP_TEXTDOMAIN ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', PLP_TEXTDOMAIN ) . '</p></div>';
 		} elseif ( 'reset' === $notice ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Messungen gelöscht.', PLP_TEXTDOMAIN ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Measurements deleted.', PLP_TEXTDOMAIN ) . '</p></div>';
 		}
 
 		if ( ! self::is_first() ) {
 			echo '<div class="notice notice-warning"><p>' .
-				esc_html__( 'Dieses Plugin ist nicht an erster Stelle der Ladereihenfolge. Plugins, die davor geladen werden, werden nicht erfasst. Deaktiviere und aktiviere es erneut.', PLP_TEXTDOMAIN ) .
+				esc_html__( 'This plugin is not first in the load order. Plugins loaded before it are not recorded. Deactivate and reactivate it.', PLP_TEXTDOMAIN ) .
 				'</p></div>';
 		}
 
@@ -898,58 +898,58 @@ final class PLP_Profiler {
 		self::render_benchmark();
 
 		// Settings.
-		echo '<h2>' . esc_html__( 'Einstellungen', PLP_TEXTDOMAIN ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Settings', PLP_TEXTDOMAIN ) . '</h2>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="plp_save">';
 		wp_nonce_field( 'plp_save' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Messung aktiv', PLP_TEXTDOMAIN ) . '</th><td><label><input type="checkbox" name="enabled" value="1"' . checked( ! empty( $settings['enabled'] ), true, false ) . '> ' .
-			esc_html__( 'Messungen erfassen, solange diese Option aktiv ist.', PLP_TEXTDOMAIN ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Measurement active', PLP_TEXTDOMAIN ) . '</th><td><label><input type="checkbox" name="enabled" value="1"' . checked( ! empty( $settings['enabled'] ), true, false ) . '> ' .
+			esc_html__( 'Record measurements as long as this option is enabled.', PLP_TEXTDOMAIN ) . '</label></td></tr>';
 
-		echo '<tr><th scope="row"><label for="plp-duration">' . esc_html__( 'Messdauer (Timer)', PLP_TEXTDOMAIN ) . '</label></th><td><select id="plp-duration" name="duration">';
+		echo '<tr><th scope="row"><label for="plp-duration">' . esc_html__( 'Measuring duration (timer)', PLP_TEXTDOMAIN ) . '</label></th><td><select id="plp-duration" name="duration">';
 		foreach ( self::durations() as $minutes => $label ) {
 			echo '<option value="' . esc_attr( $minutes ) . '"' . selected( (int) $settings['duration'], $minutes, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select><p class="description">' . esc_html__( 'Der Timer startet beim Einschalten der Messung. Nach Ablauf wird die Messung automatisch ausgeschaltet, damit sie keine Ressourcen mehr verbraucht.', PLP_TEXTDOMAIN ) . '</p>';
+		echo '</select><p class="description">' . esc_html__( 'The timer starts when measuring is switched on. When it runs out, measuring is switched off automatically so it no longer uses resources.', PLP_TEXTDOMAIN ) . '</p>';
 		if ( ! empty( $settings['enabled'] ) && ! empty( $settings['until'] ) ) {
 			echo '<p><strong>' . esc_html( sprintf(
 				/* translators: 1: date and time, 2: remaining time, e.g. "5 mins" */
-				__( 'Timer läuft bis %1$s (noch %2$s).', PLP_TEXTDOMAIN ),
+				__( 'Timer runs until %1$s (%2$s left).', PLP_TEXTDOMAIN ),
 				wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $settings['until'] ),
 				human_time_diff( time(), (int) $settings['until'] )
 			) ) . '</strong></p>';
 		}
 		echo '</td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Anfragetypen, die gemessen werden', PLP_TEXTDOMAIN ) . '</th><td>';
+		echo '<tr><th scope="row">' . esc_html__( 'Request types to measure', PLP_TEXTDOMAIN ) . '</th><td>';
 		foreach ( $types as $key => $label ) {
 			echo '<label style="margin-right:16px"><input type="checkbox" name="types[]" value="' . esc_attr( $key ) . '"' .
 				checked( in_array( $key, (array) $settings['types'], true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
 		}
 		echo '</td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Hook-Messung', PLP_TEXTDOMAIN ) . '</th><td><label><input type="checkbox" name="hooks" value="1"' . checked( ! empty( $settings['hooks'] ), true, false ) . '> ' .
-			esc_html__( 'Zeit pro Plugin in Hooks messen (init, plugins_loaded, admin_init usw.)', PLP_TEXTDOMAIN ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Hook measurement', PLP_TEXTDOMAIN ) . '</th><td><label><input type="checkbox" name="hooks" value="1"' . checked( ! empty( $settings['hooks'] ), true, false ) . '> ' .
+			esc_html__( 'Measure time per plugin in hooks (init, plugins_loaded, admin_init etc.)', PLP_TEXTDOMAIN ) . '</label></td></tr>';
 
-		echo '<tr><th scope="row"><label for="plp-max">' . esc_html__( 'Maximale Anzahl gespeicherter Messungen', PLP_TEXTDOMAIN ) . '</label></th><td>' .
+		echo '<tr><th scope="row"><label for="plp-max">' . esc_html__( 'Maximum number of stored measurements', PLP_TEXTDOMAIN ) . '</label></th><td>' .
 			'<input id="plp-max" type="number" min="1" max="100" name="max_samples" value="' . esc_attr( (int) $settings['max_samples'] ) . '" class="small-text"></td></tr>';
 
 		echo '</tbody></table>';
-		submit_button( __( 'Speichern', PLP_TEXTDOMAIN ), 'primary', 'submit', false );
+		submit_button( __( 'Save', PLP_TEXTDOMAIN ), 'primary', 'submit', false );
 		echo '</form>';
 
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="margin-top:8px">';
 		echo '<input type="hidden" name="action" value="plp_reset">';
 		wp_nonce_field( 'plp_reset' );
-		submit_button( __( 'Messungen zurücksetzen', PLP_TEXTDOMAIN ), 'secondary', 'submit', false );
+		submit_button( __( 'Reset measurements', PLP_TEXTDOMAIN ), 'secondary', 'submit', false );
 		echo '</form>';
 
 		// Evaluation.
-		echo '<h2 style="margin-top:32px">' . esc_html__( 'Auswertung', PLP_TEXTDOMAIN ) . '</h2>';
+		echo '<h2 style="margin-top:32px">' . esc_html__( 'Results', PLP_TEXTDOMAIN ) . '</h2>';
 
 		echo '<p>';
-		echo '<a class="button' . ( '' === $filter ? ' button-primary' : '' ) . '" href="' . esc_url( admin_url( 'tools.php?page=wp-plugin-load-time-profiler' ) ) . '">' . esc_html__( 'Alle', PLP_TEXTDOMAIN ) . '</a> ';
+		echo '<a class="button' . ( '' === $filter ? ' button-primary' : '' ) . '" href="' . esc_url( admin_url( 'tools.php?page=wp-plugin-load-time-profiler' ) ) . '">' . esc_html__( 'All', PLP_TEXTDOMAIN ) . '</a> ';
 		foreach ( $types as $key => $label ) {
 			echo '<a class="button' . ( $filter === $key ? ' button-primary' : '' ) . '" href="' . esc_url( admin_url( 'tools.php?page=wp-plugin-load-time-profiler&type=' . $key ) ) . '">' . esc_html( $label ) . '</a> ';
 		}
@@ -959,46 +959,46 @@ final class PLP_Profiler {
 			return wp_nonce_url( admin_url( 'admin-post.php?action=plp_export&format=' . $format . '&type=' . $filter ), 'plp_export' );
 		};
 		echo '<p><strong>' . esc_html__( 'Export', PLP_TEXTDOMAIN ) . ':</strong> ' .
-			'<a class="button" href="' . esc_url( $export_url( 'json' ) ) . '">' . esc_html__( 'Als JSON exportieren (alle Daten)', PLP_TEXTDOMAIN ) . '</a> ' .
-			'<a class="button" href="' . esc_url( $export_url( 'csv' ) ) . '">' . esc_html__( 'Als CSV exportieren (Plugins)', PLP_TEXTDOMAIN ) . '</a></p>';
+			'<a class="button" href="' . esc_url( $export_url( 'json' ) ) . '">' . esc_html__( 'Export as JSON (all data)', PLP_TEXTDOMAIN ) . '</a> ' .
+			'<a class="button" href="' . esc_url( $export_url( 'csv' ) ) . '">' . esc_html__( 'Export as CSV (plugins)', PLP_TEXTDOMAIN ) . '</a></p>';
 
 		if ( empty( $samples ) ) {
-			echo '<p>' . esc_html__( 'Noch keine Messungen vorhanden. Aktiviere die Messung und rufe wp-login.php oder das Backend auf.', PLP_TEXTDOMAIN ) . '</p></div>';
+			echo '<p>' . esc_html__( 'No measurements yet. Enable measurement and open wp-login.php or the backend.', PLP_TEXTDOMAIN ) . '</p></div>';
 			return;
 		}
 
-		echo '<p>' . esc_html( sprintf( __( 'Anzahl Messungen: %d', PLP_TEXTDOMAIN ), count( $samples ) ) ) . '</p>';
+		echo '<p>' . esc_html( sprintf( __( 'Number of measurements: %d', PLP_TEXTDOMAIN ), count( $samples ) ) ) . '</p>';
 
 		// Phases.
 		$labels = array(
-			'before'         => __( 'Vor den Plugins (PHP, WordPress-Kern, MU-Plugins)', PLP_TEXTDOMAIN ),
-			'plugin_files'   => __( 'Plugin-Dateien laden', PLP_TEXTDOMAIN ),
-			'plugins_loaded' => __( 'plugins_loaded-Hooks', PLP_TEXTDOMAIN ),
-			'theme'          => __( 'Theme laden', PLP_TEXTDOMAIN ),
-			'init'           => __( 'init-Hooks', PLP_TEXTDOMAIN ),
-			'wp_loaded'      => __( 'Bis wp_loaded', PLP_TEXTDOMAIN ),
-			'admin_init'     => __( 'admin_init-Hooks', PLP_TEXTDOMAIN ),
-			'rest'           => __( 'Rest bis shutdown', PLP_TEXTDOMAIN ),
+			'before'         => __( 'Before plugins (PHP, WordPress core, MU plugins)', PLP_TEXTDOMAIN ),
+			'plugin_files'   => __( 'Loading plugin files', PLP_TEXTDOMAIN ),
+			'plugins_loaded' => __( 'plugins_loaded hooks', PLP_TEXTDOMAIN ),
+			'theme'          => __( 'Loading theme', PLP_TEXTDOMAIN ),
+			'init'           => __( 'init hooks', PLP_TEXTDOMAIN ),
+			'wp_loaded'      => __( 'Until wp_loaded', PLP_TEXTDOMAIN ),
+			'admin_init'     => __( 'admin_init hooks', PLP_TEXTDOMAIN ),
+			'rest'           => __( 'Remainder until shutdown', PLP_TEXTDOMAIN ),
 		);
 		$total  = self::median( wp_list_pluck( wp_list_pluck( $samples, 'phases' ), 'total' ) );
 
-		echo '<h3>' . esc_html__( 'Zeitverteilung einer Anfrage (Median)', PLP_TEXTDOMAIN ) . '</h3>';
+		echo '<h3>' . esc_html__( 'Time distribution of a request (median)', PLP_TEXTDOMAIN ) . '</h3>';
 		echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>' . esc_html__( 'Phase', PLP_TEXTDOMAIN ) . '</th><th style="width:110px">' .
-			esc_html__( 'Zeit (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:260px">' . esc_html__( 'Anteil', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
+			esc_html__( 'Time (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:260px">' . esc_html__( 'Share', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
 		foreach ( $labels as $key => $label ) {
 			$val = self::median( array_map( static function ( $s ) use ( $key ) {
 				return isset( $s['phases'][ $key ] ) ? (float) $s['phases'][ $key ] : 0;
 			}, $samples ) );
 			self::bar_row( $label, $val, $total );
 		}
-		echo '<tr><th>' . esc_html__( 'Gesamt', PLP_TEXTDOMAIN ) . '</th><th>' . esc_html( number_format_i18n( $total, 1 ) ) . '</th><th></th></tr>';
+		echo '<tr><th>' . esc_html__( 'Total', PLP_TEXTDOMAIN ) . '</th><th>' . esc_html( number_format_i18n( $total, 1 ) ) . '</th><th></th></tr>';
 		echo '</tbody></table>';
 
 		// Key figures.
 		echo '<p style="margin-top:12px">' .
-			esc_html( sprintf( __( 'Spitzen-Speicher (Median): %s MB', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'mem' ) ), 1 ) ) ) . ' &middot; ' .
-			esc_html( sprintf( __( 'Datenbankabfragen (Median): %s', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'queries' ) ) ) ) ) . ' &middot; ' .
-			esc_html( sprintf( __( 'Eingebundene PHP-Dateien (Median): %s', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'files' ) ) ) ) ) .
+			esc_html( sprintf( __( 'Peak memory (median): %s MB', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'mem' ) ), 1 ) ) ) . ' &middot; ' .
+			esc_html( sprintf( __( 'Database queries (median): %s', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'queries' ) ) ) ) ) . ' &middot; ' .
+			esc_html( sprintf( __( 'Included PHP files (median): %s', PLP_TEXTDOMAIN ), number_format_i18n( self::median( wp_list_pluck( $samples, 'files' ) ) ) ) ) .
 			'</p>';
 
 		// Per plugin.
@@ -1030,10 +1030,10 @@ final class PLP_Profiler {
 		} );
 		$sum = array_sum( wp_list_pluck( $rows, 'median' ) );
 
-		echo '<h3>' . esc_html__( 'Ladezeit pro Plugin (Median)', PLP_TEXTDOMAIN ) . '</h3>';
+		echo '<h3>' . esc_html__( 'Load time per plugin (median)', PLP_TEXTDOMAIN ) . '</h3>';
 		echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>' . esc_html__( 'Plugin', PLP_TEXTDOMAIN ) . '</th><th style="width:110px">' .
 			esc_html__( 'Median (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:110px">' . esc_html__( 'Maximum (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:110px">' .
-			esc_html__( 'Dateien (Ø)', PLP_TEXTDOMAIN ) . '</th><th style="width:200px">' . esc_html__( 'Anteil', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
+			esc_html__( 'Files (avg.)', PLP_TEXTDOMAIN ) . '</th><th style="width:200px">' . esc_html__( 'Share', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
 			$pct = $sum > 0 ? min( 100, $r['median'] / $sum * 100 ) : 0;
 			echo '<tr><td>' . esc_html( $r['name'] ) . '</td><td>' . esc_html( number_format_i18n( $r['median'], 1 ) ) . '</td><td>' .
@@ -1045,7 +1045,7 @@ final class PLP_Profiler {
 		self::render_hooks( $samples );
 
 		echo '<p class="description" style="max-width:900px">' .
-			esc_html__( 'Hinweis: Die Messung umfasst nur das Einbinden der Plugin-Dateien (plugin_loaded). Zeit, die Plugins später in Hooks verbrauchen, steckt in den Phasen oben.', PLP_TEXTDOMAIN ) .
+			esc_html__( 'Note: The measurement only covers including the plugin files (plugin_loaded). Time that plugins spend later in hooks is part of the phases above.', PLP_TEXTDOMAIN ) .
 			'</p>';
 
 		echo '</div>';
@@ -1060,7 +1060,7 @@ final class PLP_Profiler {
 	 * Shows the server's OPcache status (since 1.1.0).
 	 */
 	private static function render_opcache() {
-		echo '<h2>' . esc_html__( 'OPcache-Status', PLP_TEXTDOMAIN ) . '</h2>';
+		echo '<h2>' . esc_html__( 'OPcache status', PLP_TEXTDOMAIN ) . '</h2>';
 
 		$ext        = extension_loaded( 'Zend OPcache' );
 		$ini        = ini_get( 'opcache.enable' );
@@ -1071,30 +1071,30 @@ final class PLP_Profiler {
 		if ( ! $ext || ! $enabled || $fn_blocked ) {
 			if ( ! $ext ) {
 				$class = 'notice-error';
-				$msg   = __( 'Die OPcache-Erweiterung ist in diesem PHP-Prozess nicht geladen. PHP kompiliert dann bei jeder Anfrage alle Plugin-Dateien neu. Das ist bei vielen Plugins sehr langsam. Bitte den Hoster, OPcache zu aktivieren.', PLP_TEXTDOMAIN );
+				$msg   = __( 'The OPcache extension is not loaded in this PHP process. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache.', PLP_TEXTDOMAIN );
 			} elseif ( ! $enabled ) {
 				$class = 'notice-error';
-				$msg   = __( 'OPcache ist in der Konfiguration ausgeschaltet (opcache.enable ist aus).', PLP_TEXTDOMAIN );
+				$msg   = __( 'OPcache is switched off in the configuration (opcache.enable is off).', PLP_TEXTDOMAIN );
 			} else {
 				$class = 'notice-warning';
-				$msg   = __( 'OPcache ist geladen und eingeschaltet, aber die Statusabfrage ist für WordPress gesperrt (disable_functions). Ob der Cache wirkt, lässt sich so nicht prüfen.', PLP_TEXTDOMAIN );
+				$msg   = __( 'OPcache is loaded and enabled, but the status query is blocked for WordPress (disable_functions). Whether the cache works cannot be checked this way.', PLP_TEXTDOMAIN );
 			}
 			echo '<div class="notice ' . esc_attr( $class ) . ' inline"><p>' . esc_html( $msg ) . '</p></div>';
 
 			echo '<table class="widefat striped" style="max-width:900px;margin-top:8px"><tbody>';
-			self::opcache_row( __( 'PHP-Version', PLP_TEXTDOMAIN ), PHP_VERSION );
-			self::opcache_row( __( 'PHP-Schnittstelle (SAPI)', PLP_TEXTDOMAIN ), PHP_SAPI );
-			self::opcache_row( __( 'OPcache-Erweiterung geladen', PLP_TEXTDOMAIN ), $ext ? __( 'Ja', PLP_TEXTDOMAIN ) : __( 'Nein', PLP_TEXTDOMAIN ), ! $ext );
-			self::opcache_row( 'opcache.enable', false === $ini ? '(nicht gesetzt)' : ( '' === $ini ? '(leer)' : (string) $ini ), $ext && ! $enabled );
-			self::opcache_row( __( 'Statusabfrage gesperrt', PLP_TEXTDOMAIN ), $fn_blocked ? __( 'Ja', PLP_TEXTDOMAIN ) : __( 'Nein', PLP_TEXTDOMAIN ) );
+			self::opcache_row( __( 'PHP version', PLP_TEXTDOMAIN ), PHP_VERSION );
+			self::opcache_row( __( 'PHP interface (SAPI)', PLP_TEXTDOMAIN ), PHP_SAPI );
+			self::opcache_row( __( 'OPcache extension loaded', PLP_TEXTDOMAIN ), $ext ? __( 'Yes', PLP_TEXTDOMAIN ) : __( 'No', PLP_TEXTDOMAIN ), ! $ext );
+			self::opcache_row( 'opcache.enable', false === $ini ? __( '(not set)', PLP_TEXTDOMAIN ) : ( '' === $ini ? __( '(empty)', PLP_TEXTDOMAIN ) : (string) $ini ), $ext && ! $enabled );
+			self::opcache_row( __( 'Status query blocked', PLP_TEXTDOMAIN ), $fn_blocked ? __( 'Yes', PLP_TEXTDOMAIN ) : __( 'No', PLP_TEXTDOMAIN ) );
 			foreach ( array( 'opcache.memory_consumption', 'opcache.max_accelerated_files', 'opcache.interned_strings_buffer', 'opcache.validate_timestamps', 'opcache.revalidate_freq' ) as $key ) {
 				$val = ini_get( $key );
-				self::opcache_row( $key, false === $val ? '(nicht lesbar)' : (string) $val );
+				self::opcache_row( $key, false === $val ? __( '(unreadable)', PLP_TEXTDOMAIN ) : (string) $val );
 			}
 			echo '</tbody></table>';
 			if ( in_array( PHP_SAPI, array( 'cgi', 'cgi-fcgi' ), true ) ) {
 				echo '<p class="description" style="max-width:900px">' .
-					esc_html__( 'Die SAPI cgi-fcgi bzw. cgi bedeutet meist, dass kein dauerhafter PHP-Prozess läuft. OPcache bringt dann kaum etwas.', PLP_TEXTDOMAIN ) .
+					esc_html__( 'The SAPI cgi-fcgi or cgi usually means no persistent PHP process is running. OPcache then helps very little.', PLP_TEXTDOMAIN ) .
 					'</p>';
 			}
 			return;
@@ -1103,7 +1103,7 @@ final class PLP_Profiler {
 		$status = @opcache_get_status( false ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
 		if ( ! is_array( $status ) || empty( $status['opcache_enabled'] ) ) {
 			echo '<div class="notice notice-warning inline"><p>' .
-				esc_html__( 'Der OPcache-Status kann nicht abgerufen werden (z. B. wegen opcache.restrict_api oder weil OPcache für diese Anfrage nicht aktiv ist).', PLP_TEXTDOMAIN ) .
+				esc_html__( 'The OPcache status cannot be retrieved (e.g. because of opcache.restrict_api or because OPcache is not active for this request).', PLP_TEXTDOMAIN ) .
 				'</p></div>';
 			return;
 		}
@@ -1125,55 +1125,55 @@ final class PLP_Profiler {
 
 		$problems = array();
 		if ( $full || $oom > 0 ) {
-			$problems[] = __( 'Der Cache war voll. Erhöhe opcache.memory_consumption oder opcache.max_accelerated_files.', PLP_TEXTDOMAIN );
+			$problems[] = __( 'The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files.', PLP_TEXTDOMAIN );
 		}
 		if ( $keys > 0 && $scripts / $keys > 0.9 ) {
-			$problems[] = __( 'Die maximale Anzahl an Skripten ist fast erreicht. Erhöhe opcache.max_accelerated_files.', PLP_TEXTDOMAIN );
+			$problems[] = __( 'The maximum number of scripts is almost reached. Increase opcache.max_accelerated_files.', PLP_TEXTDOMAIN );
 		}
 		if ( $pct > 90 ) {
-			$problems[] = __( 'Der Cache-Speicher ist fast voll. Erhöhe opcache.memory_consumption.', PLP_TEXTDOMAIN );
+			$problems[] = __( 'The cache memory is almost full. Increase opcache.memory_consumption.', PLP_TEXTDOMAIN );
 		}
 		if ( $hit < 95 && ( $stats['hits'] ?? 0 ) + ( $stats['misses'] ?? 0 ) > 1000 ) {
-			$problems[] = __( 'Die Trefferquote ist niedrig. Der Cache wird häufig neu gefüllt.', PLP_TEXTDOMAIN );
+			$problems[] = __( 'The hit rate is low. The cache is being refilled frequently.', PLP_TEXTDOMAIN );
 		}
 
 		if ( empty( $problems ) ) {
-			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'OPcache ist aktiv und arbeitet unauffällig.', PLP_TEXTDOMAIN ) . '</p></div>';
+			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'OPcache is active and looks healthy.', PLP_TEXTDOMAIN ) . '</p></div>';
 		} else {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html( implode( ' ', $problems ) ) . '</p></div>';
 		}
 
 		echo '<table class="widefat striped" style="max-width:900px;margin-top:8px"><tbody>';
-		self::opcache_row( __( 'Trefferquote', PLP_TEXTDOMAIN ), number_format_i18n( $hit, 2 ) . ' %', $hit < 95 );
+		self::opcache_row( __( 'Hit rate', PLP_TEXTDOMAIN ), number_format_i18n( $hit, 2 ) . ' %', $hit < 95 );
 		self::opcache_row(
-			__( 'Speicher belegt', PLP_TEXTDOMAIN ),
+			__( 'Memory used', PLP_TEXTDOMAIN ),
 			sprintf( '%s MB von %s MB (%s %%)', number_format_i18n( ( $used + $wasted ) / 1048576, 1 ), number_format_i18n( $total / 1048576, 1 ), number_format_i18n( $pct, 1 ) ),
 			$pct > 90
 		);
 		self::opcache_row(
-			__( 'Gecachte Skripte', PLP_TEXTDOMAIN ),
+			__( 'Cached scripts', PLP_TEXTDOMAIN ),
 			sprintf( '%s / %s', number_format_i18n( $scripts ), number_format_i18n( $keys ) ),
 			$keys > 0 && $scripts / $keys > 0.9
 		);
-		self::opcache_row( __( 'Neustarts wegen vollem Cache', PLP_TEXTDOMAIN ), number_format_i18n( $oom ), $oom > 0 );
+		self::opcache_row( __( 'Restarts due to full cache', PLP_TEXTDOMAIN ), number_format_i18n( $oom ), $oom > 0 );
 		self::opcache_row( 'opcache.validate_timestamps', (string) ini_get( 'opcache.validate_timestamps' ) );
 		self::opcache_row( 'opcache.revalidate_freq', (string) ini_get( 'opcache.revalidate_freq' ) );
 		echo '</tbody></table>';
-		echo '<p class="description">' . esc_html__( 'Der Status gilt für den PHP-Prozess-Pool, in dem diese Seite läuft.', PLP_TEXTDOMAIN ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The status applies to the PHP process pool in which this page runs.', PLP_TEXTDOMAIN ) . '</p>';
 	}
 
 	/**
 	 * Measures the server's CPU, filesystem and database (since 1.2.0).
 	 */
 	private static function render_benchmark() {
-		echo '<h2 style="margin-top:32px">' . esc_html__( 'Server-Benchmark', PLP_TEXTDOMAIN ) . '</h2>';
+		echo '<h2 style="margin-top:32px">' . esc_html__( 'Server benchmark', PLP_TEXTDOMAIN ) . '</h2>';
 
 		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$run   = isset( $_GET['plp_bench'] ) && wp_verify_nonce( $nonce, 'plp_bench' ); // phpcs:ignore WordPress.Security.NonceVerification
 
 		$url = wp_nonce_url( admin_url( 'tools.php?page=wp-plugin-load-time-profiler&plp_bench=1' ), 'plp_bench' );
-		echo '<p>' . esc_html__( 'Misst CPU, Dateisystem und Datenbank des Servers. Die Messung dauert wenige Sekunden.', PLP_TEXTDOMAIN ) . '</p>';
-		echo '<p><a class="button button-secondary" href="' . esc_url( $url ) . '">' . esc_html__( 'Benchmark starten', PLP_TEXTDOMAIN ) . '</a></p>';
+		echo '<p>' . esc_html__( 'Measures the server\'s CPU, file system and database. The test takes a few seconds.', PLP_TEXTDOMAIN ) . '</p>';
+		echo '<p><a class="button button-secondary" href="' . esc_url( $url ) . '">' . esc_html__( 'Start benchmark', PLP_TEXTDOMAIN ) . '</a></p>';
 
 		if ( ! $run ) {
 			return;
@@ -1234,11 +1234,11 @@ final class PLP_Profiler {
 		$db = $ms( $t );
 
 		$rows = array(
-			array( __( 'Rechenleistung (200.000 × md5)', PLP_TEXTDOMAIN ), $cpu, null, $cpu > 250 ),
-			array( sprintf( __( 'Verzeichnisse durchlaufen (%d PHP-Dateien)', PLP_TEXTDOMAIN ), $n ), $walk, $n ? $walk / $n : null, $n && $walk / $n > 0.1 ),
-			array( __( 'Dateien prüfen (stat)', PLP_TEXTDOMAIN ), $stat, $n ? $stat / $n : null, $n && $stat / $n > 0.05 ),
-			array( __( 'Dateien lesen (300 Dateien)', PLP_TEXTDOMAIN ), $read, count( $sub ) ? $read / count( $sub ) : null, count( $sub ) && $read / count( $sub ) > 0.3 ),
-			array( __( 'Datenbank-Roundtrip (30 × SELECT 1)', PLP_TEXTDOMAIN ), $db, $db / 30, $db / 30 > 3 ),
+			array( __( 'CPU performance (200,000 × md5)', PLP_TEXTDOMAIN ), $cpu, null, $cpu > 250 ),
+			array( sprintf( __( 'Scanning directories (%d PHP files)', PLP_TEXTDOMAIN ), $n ), $walk, $n ? $walk / $n : null, $n && $walk / $n > 0.1 ),
+			array( __( 'Checking files (stat)', PLP_TEXTDOMAIN ), $stat, $n ? $stat / $n : null, $n && $stat / $n > 0.05 ),
+			array( __( 'Reading files (300 files)', PLP_TEXTDOMAIN ), $read, count( $sub ) ? $read / count( $sub ) : null, count( $sub ) && $read / count( $sub ) > 0.3 ),
+			array( __( 'Database round trip (30 × SELECT 1)', PLP_TEXTDOMAIN ), $db, $db / 30, $db / 30 > 3 ),
 		);
 
 		// Store the last result for the export.
@@ -1254,17 +1254,17 @@ final class PLP_Profiler {
 		update_option( self::OPT_BENCH, array( 't' => time(), 'results' => $store ), false );
 
 		echo '<table class="widefat striped" style="max-width:900px"><thead><tr><th>' . esc_html__( 'Test', PLP_TEXTDOMAIN ) . '</th><th style="width:120px">' .
-			esc_html__( 'Gesamt (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:150px">' . esc_html__( 'Pro Vorgang (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:120px">' .
-			esc_html__( 'Bewertung', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
+			esc_html__( 'Total (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:150px">' . esc_html__( 'Per operation (ms)', PLP_TEXTDOMAIN ) . '</th><th style="width:120px">' .
+			esc_html__( 'Rating', PLP_TEXTDOMAIN ) . '</th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
 			$style = $r[3] ? ' style="color:#b32d2e;font-weight:600"' : '';
 			echo '<tr><td>' . esc_html( $r[0] ) . '</td><td>' . esc_html( number_format_i18n( $r[1], 1 ) ) . '</td><td>' .
 				esc_html( null === $r[2] ? '–' : number_format_i18n( $r[2], 3 ) ) . '</td><td' . $style . '>' . // phpcs:ignore WordPress.Security.EscapeOutput
-				esc_html( $r[3] ? __( 'Langsam', PLP_TEXTDOMAIN ) : __( 'Unauffällig', PLP_TEXTDOMAIN ) ) . '</td></tr>';
+				esc_html( $r[3] ? __( 'Slow', PLP_TEXTDOMAIN ) : __( 'OK', PLP_TEXTDOMAIN ) ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 		echo '<p class="description" style="max-width:900px">' .
-			esc_html__( 'Die Richtwerte sind grobe Erfahrungswerte. Wiederhole den Test zu verschiedenen Tageszeiten. Sind Dateizugriffe langsam, liegt es am Speicher des Hosters und nicht an WordPress oder den Plugins.', PLP_TEXTDOMAIN ) .
+			esc_html__( 'The reference values are rough rules of thumb. Repeat the test at different times of day. If file access is slow, the cause is the host\'s storage, not WordPress or the plugins.', PLP_TEXTDOMAIN ) .
 			'</p>';
 	}
 

@@ -1,21 +1,21 @@
-=== Plugin-Ladezeit-Profiler ===
+=== Plugin-indlæsningstidsprofiler ===
 Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 
 Måler indlæsningstiden for hvert plugin og viser, hvor tiden går tabt ved login og i backend.
 
 == Description ==
-Ved aktivering placerer pluginet sig først i indlæsningsrækkefølgen og måler via hooket plugin_loaded, hvor lang tid hvert plugin tager at indlæse (inkl. antal inkluderede PHP-filer). En forespørgsel opdeles desuden i faser (før plugins, plugins_loaded, tema, init, wp_loaded, admin_init, resten). Medianen af de gemte målinger vises under Værktøjer → Ladezeit-Profiler. Yderligere funktioner: hook-måling pr. plugin, OPcache-status, serverbenchmark (CPU, filsystem, database) og eksport som JSON/CSV.
+Ved aktivering placerer pluginet sig først i indlæsningsrækkefølgen og måler via hooket plugin_loaded, hvor lang tid hvert plugin tager at indlæse (inkl. antal inkluderede PHP-filer). En forespørgsel opdeles desuden i faser (før plugins, plugins_loaded, tema, init, wp_loaded, admin_init, resten). Medianen af de gemte målinger vises under Værktøjer → Indlæsningstidsprofiler. Yderligere funktioner: hook-måling pr. plugin, OPcache-status, serverbenchmark (CPU, filsystem, database) og eksport som JSON/CSV.
 
 == Installation ==
 
 1. Download den nyeste ZIP-fil fra [GitHub-repositoriet](https://github.com/Michele64/wp-plugin-load-time-profiler/releases)
 2. Upload den under Plugins → Tilføj nyt → Upload plugin, og aktivér den
-3. Slå måling til under Værktøjer → Ladezeit-Profiler
+3. Slå måling til under Værktøjer → Indlæsningstidsprofiler
 
 Opdateringer hentes automatisk via GitHub-repositoriet.
 
@@ -25,6 +25,9 @@ Opdateringer hentes automatisk via GitHub-repositoriet.
 Ny plugin-mappe og filnavn (wp-plugin-load-time-profiler). Deaktivér og slet det gamle plugin, og aktivér derefter det nye.
 
 == Changelog ==
+= 1.6.2 =
+* Kildesproget er nu engelsk (visningsnavn: Plugin Load Time Profiler); tysk følger med som oversættelse (de_DE). OPcache-pladsholdere kan nu oversættes.
+
 = 1.6.1 =
 * Nyt: ved førstegangsinstallation starter målingen automatisk (med standardtimeren på 1 time). Opdateringer bevarer de eksisterende indstillinger uændret.
 
