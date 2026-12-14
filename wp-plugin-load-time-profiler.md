@@ -1,6 +1,6 @@
 # Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.2
+**Version:** 1.6.3
 
 Entwicklerdokumentation. Deutscher Anzeigename in der Übersetzung: „Plugin-Ladezeit-Profiler“.
 
@@ -26,6 +26,7 @@ Findet heraus, welche Plugins Login, Backend oder Frontend verlangsamen. Entstan
 - Marker bei `plugins_loaded`, `after_setup_theme`, `init`, `wp_loaded`, `admin_init`, `shutdown` liefern die Phasenanalyse.
 - Die Hook-Messung umschließt die Callbacks ausgewählter Hooks (`WRAP_HOOKS`) und ordnet sie Plugin/Theme/Kern zu.
 - Die Messungen (Median über `max_samples`) liegen in der Option `plp_samples`.
+- Export: `handle_export()` übernimmt den in der Auswertung gewählten Anfragetyp (`type`-Parameter); die Export-Schaltflächen nennen die Auswahl, der Dateiname enthält den Typ, im JSON steht `filter_type`.
 
 ## Sprachen
 

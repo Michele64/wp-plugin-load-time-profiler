@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 
 Misst pro Plugin die Ladezeit und zeigt, wo bei Login und Backend die Zeit verloren geht.
@@ -30,6 +30,9 @@ Neuer Plugin-Ordner und Dateiname (wp-plugin-load-time-profiler). Das alte Plugi
 major x.0.0 = inkompatible Änderungen, minor 0.x.0 = neue Funktionen, patch 0.0.x = Fehlerbehebungen.
 
 == Changelog ==
+= 1.6.3 =
+* Der Export übernimmt jetzt sichtbar die Auswahl in der Auswertung (Anfragetyp): Die Export-Schaltflächen nennen sie, ein Hinweis erklärt es und der Dateiname enthält den Anfragetyp.
+
 = 1.6.2 =
 * Ausgangssprache ist jetzt Englisch (Anzeigename: Plugin Load Time Profiler); Deutsch ist als Übersetzung (de_DE) enthalten. Die OPcache-Platzhalter („nicht gesetzt“, „leer“, „nicht lesbar“) sind jetzt übersetzbar.
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugin Load Time Profiler 1.6.2\n"
+"Project-Id-Version: Plugin Load Time Profiler 1.6.3\n"
 "Last-Translator: Michele Chesi\n"
 "Language: da_DK\n"
 "MIME-Version: 1.0\n"
@@ -68,11 +68,11 @@ msgstr "Databaseforespørgsel tur/retur (30 × SELECT 1)"
 msgid "Export"
 msgstr "Eksport"
 
-msgid "Export as CSV (plugins)"
-msgstr "Eksportér som CSV (plugins)"
+msgid "Export as CSV, plugins (%s)"
+msgstr "Eksportér som CSV, plugins (%s)"
 
-msgid "Export as JSON (all data)"
-msgstr "Eksportér som JSON (alle data)"
+msgid "Export as JSON (%s)"
+msgstr "Eksportér som JSON (%s)"
 
 msgid "Files (avg.)"
 msgstr "Filer (gns.)"
@@ -275,6 +275,9 @@ msgstr "Cachehukommelsen er næsten fuld. Øg opcache.memory_consumption."
 msgid "The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files."
 msgstr "Cachen var fuld. Øg opcache.memory_consumption eller opcache.max_accelerated_files."
 
+msgid "The export applies the selection above: only measurements of the selected request type are included."
+msgstr "Eksporten anvender valget ovenfor: Kun målinger af den valgte anmodningstype medtages."
+
 msgid "The hit rate is low. The cache is being refilled frequently."
 msgstr "Hitraten er lav. Cachen fyldes ofte op igen."
 
@@ -328,6 +331,9 @@ msgstr "Du har ikke tilladelse."
 
 msgid "admin_init hooks"
 msgstr "admin_init-hooks"
+
+msgid "all data"
+msgstr "alle data"
 
 msgid "init hooks"
 msgstr "init-hooks"

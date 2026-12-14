@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 
 Mesure le temps de chargement de chaque extension et montre où le temps est perdu à la connexion et dans l'administration.
@@ -25,6 +25,9 @@ Les mises à jour sont récupérées automatiquement via le dépôt GitHub.
 Nouveau dossier et nouveau nom de fichier (wp-plugin-load-time-profiler). Désactiver et supprimer l'ancienne extension, puis activer la nouvelle.
 
 == Changelog ==
+= 1.6.3 =
+* L'exportation applique désormais visiblement la sélection faite dans l'évaluation (type de requête) : les boutons d'exportation la nomment, une note l'explique et le nom du fichier contient le type de requête.
+
 = 1.6.2 =
 * La langue source est désormais l'anglais (nom affiché : Plugin Load Time Profiler) ; l'allemand est fourni comme traduction (de_DE). Les espaces réservés OPcache sont désormais traduisibles.
 

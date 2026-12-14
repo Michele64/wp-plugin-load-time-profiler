@@ -3,7 +3,7 @@
  * Plugin Name:       Plugin Load Time Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
  * Description:       Measures the load time of each plugin and shows where time is lost on login and in the backend.
- * Version:           1.6.2
+ * Version:           1.6.3
  * Requires at least: 5.1
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLP_VERSION', '1.6.2' );
+define( 'PLP_VERSION', '1.6.3' );
 define( 'PLP_GITHUB_REPO', 'https://github.com/Michele64/wp-plugin-load-time-profiler/' );
 define( 'PLP_FILE', __FILE__ );
 define( 'PLP_TEXTDOMAIN', 'wp-plugin-load-time-profiler' );
@@ -796,7 +796,7 @@ final class PLP_Profiler {
 		$agg     = self::aggregate( $samples );
 		$host    = wp_parse_url( home_url(), PHP_URL_HOST );
 		$host    = preg_replace( '/[^a-z0-9.-]/', '', strtolower( (string) $host ) );
-		$name    = 'ladezeit-profiler-' . ( $host ? $host . '-' : '' ) . gmdate( 'Ymd-His' );
+		$name    = 'ladezeit-profiler-' . ( $host ? $host . '-' : '' ) . ( '' !== $type ? $type . '-' : '' ) . gmdate( 'Ymd-His' );
 
 		nocache_headers();
 
@@ -955,12 +955,19 @@ final class PLP_Profiler {
 		}
 		echo '</p>';
 
+		// The export applies the selection made above (request type); the buttons name it (since 1.6.3).
+		$scope      = '' === $filter ? __( 'all data', PLP_TEXTDOMAIN ) : $types[ $filter ];
 		$export_url = static function ( $format ) use ( $filter ) {
 			return wp_nonce_url( admin_url( 'admin-post.php?action=plp_export&format=' . $format . '&type=' . $filter ), 'plp_export' );
 		};
 		echo '<p><strong>' . esc_html__( 'Export', PLP_TEXTDOMAIN ) . ':</strong> ' .
-			'<a class="button" href="' . esc_url( $export_url( 'json' ) ) . '">' . esc_html__( 'Export as JSON (all data)', PLP_TEXTDOMAIN ) . '</a> ' .
-			'<a class="button" href="' . esc_url( $export_url( 'csv' ) ) . '">' . esc_html__( 'Export as CSV (plugins)', PLP_TEXTDOMAIN ) . '</a></p>';
+			/* translators: %s: selected request type or "all data" */
+			'<a class="button" href="' . esc_url( $export_url( 'json' ) ) . '">' . esc_html( sprintf( __( 'Export as JSON (%s)', PLP_TEXTDOMAIN ), $scope ) ) . '</a> ' .
+			/* translators: %s: selected request type or "all data" */
+			'<a class="button" href="' . esc_url( $export_url( 'csv' ) ) . '">' . esc_html( sprintf( __( 'Export as CSV, plugins (%s)', PLP_TEXTDOMAIN ), $scope ) ) . '</a></p>';
+		echo '<p class="description" style="max-width:900px">' .
+			esc_html__( 'The export applies the selection above: only measurements of the selected request type are included.', PLP_TEXTDOMAIN ) .
+			'</p>';
 
 		if ( empty( $samples ) ) {
 			echo '<p>' . esc_html__( 'No measurements yet. Enable measurement and open wp-login.php or the backend.', PLP_TEXTDOMAIN ) . '</p></div>';

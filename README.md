@@ -1,6 +1,6 @@
 # Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.2
+**Version:** 1.6.3
 
 WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is English by default (source language) and ships with German, Danish, Italian and French translations.
 
@@ -11,7 +11,7 @@ WordPress plugin that measures how long each plugin takes to load and shows wher
 - Hook measurement per plugin, theme and core (can be switched off)
 - OPcache status and ini values
 - Server benchmark (CPU, filesystem, database)
-- Export of the samples as JSON and CSV
+- Export of the samples as JSON and CSV; the export applies the request type selected in the results
 - Median evaluation under **Tools → Load Time Profiler**
 - Selectable timer (5/15/30 minutes, 1/3/24 hours or unlimited): measuring switches itself off when it runs out, so it stops using resources
 - Measuring starts automatically on first installation (default timer: 1 hour)

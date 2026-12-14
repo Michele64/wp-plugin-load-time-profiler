@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugin Load Time Profiler 1.6.2\n"
+"Project-Id-Version: Plugin Load Time Profiler 1.6.3\n"
 "Last-Translator: Michele Chesi\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
@@ -68,11 +68,11 @@ msgstr "Round trip del database (30 × SELECT 1)"
 msgid "Export"
 msgstr "Esporta"
 
-msgid "Export as CSV (plugins)"
-msgstr "Esporta come CSV (plugin)"
+msgid "Export as CSV, plugins (%s)"
+msgstr "Esporta come CSV, plugin (%s)"
 
-msgid "Export as JSON (all data)"
-msgstr "Esporta come JSON (tutti i dati)"
+msgid "Export as JSON (%s)"
+msgstr "Esporta come JSON (%s)"
 
 msgid "Files (avg.)"
 msgstr "File (media)"
@@ -275,6 +275,9 @@ msgstr "La memoria della cache è quasi piena. Aumenta opcache.memory_consumptio
 msgid "The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files."
 msgstr "La cache era piena. Aumenta opcache.memory_consumption o opcache.max_accelerated_files."
 
+msgid "The export applies the selection above: only measurements of the selected request type are included."
+msgstr "L'esportazione applica la selezione qui sopra: vengono incluse solo le misurazioni del tipo di richiesta selezionato."
+
 msgid "The hit rate is low. The cache is being refilled frequently."
 msgstr "Il tasso di successo è basso. La cache viene riempita di frequente."
 
@@ -328,6 +331,9 @@ msgstr "Permesso mancante."
 
 msgid "admin_init hooks"
 msgstr "hook admin_init"
+
+msgid "all data"
+msgstr "tutti i dati"
 
 msgid "init hooks"
 msgstr "hook init"

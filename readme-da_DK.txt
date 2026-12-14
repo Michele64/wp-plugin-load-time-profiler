@@ -3,7 +3,7 @@ Contributors: michelechesi
 Requires at least: 5.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 
 Måler indlæsningstiden for hvert plugin og viser, hvor tiden går tabt ved login og i backend.
@@ -25,6 +25,9 @@ Opdateringer hentes automatisk via GitHub-repositoriet.
 Ny plugin-mappe og filnavn (wp-plugin-load-time-profiler). Deaktivér og slet det gamle plugin, og aktivér derefter det nye.
 
 == Changelog ==
+= 1.6.3 =
+* Eksporten anvender nu tydeligt det valg, der er truffet i evalueringen (anmodningstype): Eksportknapperne nævner det, en note forklarer det, og filnavnet indeholder anmodningstypen.
+
 = 1.6.2 =
 * Kildesproget er nu engelsk (visningsnavn: Plugin Load Time Profiler); tysk følger med som oversættelse (de_DE). OPcache-pladsholdere kan nu oversættes.
 
