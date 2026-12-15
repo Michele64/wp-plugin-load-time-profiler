@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-plugin-load-time-profiler\n"
+"Last-Translator: Michele Chesi\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "(empty)"
+msgstr "(puste)"
+
+msgid "(not set)"
+msgstr "(nieustawione)"
+
+msgid "(unreadable)"
+msgstr "(nieczytelne)"
+
+msgid "1 hour"
+msgstr "1 godzina"
+
+msgid "15 minutes"
+msgstr "15 minut"
+
+msgid "24 hours"
+msgstr "24 godziny"
+
+msgid "3 hours"
+msgstr "3 godziny"
+
+msgid "30 minutes"
+msgstr "30 minut"
+
+msgid "5 minutes"
+msgstr "5 minut"
+
+msgid "AJAX"
+msgstr "AJAX"
+
+msgid "All"
+msgstr "Wszystkie"
+
+msgid "Backend"
+msgstr "Backend"
+
+msgid "Before plugins (PHP, WordPress core, MU plugins)"
+msgstr "Przed wtyczkami (PHP, rdzeń WordPress, wtyczki MU)"
+
+msgid "CPU performance (200,000 × md5)"
+msgstr "Wydajność CPU (200 000 × md5)"
+
+msgid "Cached scripts"
+msgstr "Skrypty w pamięci podręcznej"
+
+msgid "Checking files (stat)"
+msgstr "Sprawdzanie plików (stat)"
+
+msgid "Cron"
+msgstr "Cron"
+
+msgid "Database queries (median): %s"
+msgstr "Zapytania do bazy danych (mediana): %s"
+
+msgid "Database round trip (30 × SELECT 1)"
+msgstr "Obieg do bazy danych (30 × SELECT 1)"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Export as CSV, plugins (%s)"
+msgstr "Eksportuj jako CSV, wtyczki (%s)"
+
+msgid "Export as JSON (%s)"
+msgstr "Eksportuj jako JSON (%s)"
+
+msgid "Files (avg.)"
+msgstr "Pliki (śr.)"
+
+msgid "Frontend"
+msgstr "Frontend"
+
+msgid "Hit rate"
+msgstr "Współczynnik trafień"
+
+msgid "Hook measurement"
+msgstr "Pomiar hooków"
+
+msgid "Hook time (ms)"
+msgstr "Czas hooków (ms)"
+
+msgid "Hook time per plugin (median)"
+msgstr "Czas hooków na wtyczkę (mediana)"
+
+msgid "Included PHP files (median): %s"
+msgstr "Dołączone pliki PHP (mediana): %s"
+
+msgid "Load Time Profiler"
+msgstr "Load Time Profiler"
+
+msgid "Load time per plugin (median)"
+msgstr "Czas ładowania na wtyczkę (mediana)"
+
+msgid "Loading plugin files"
+msgstr "Ładowanie plików wtyczek"
+
+msgid "Loading theme"
+msgstr "Ładowanie motywu"
+
+msgid "Login (wp-login.php)"
+msgstr "Logowanie (wp-login.php)"
+
+msgid "Maximum (ms)"
+msgstr "Maksimum (ms)"
+
+msgid "Maximum number of stored measurements"
+msgstr "Maksymalna liczba przechowywanych pomiarów"
+
+msgid "Measure time per plugin in hooks (init, plugins_loaded, admin_init etc.)"
+msgstr "Mierz czas na wtyczkę w hookach (init, plugins_loaded, admin_init itd.)"
+
+msgid "Measurement active"
+msgstr "Pomiar aktywny"
+
+msgid "Measurements"
+msgstr "Pomiary"
+
+msgid "Measurements deleted."
+msgstr "Pomiary usunięte."
+
+msgid "Measures the load time of each plugin and shows where time is lost on login and in the backend."
+msgstr "Mierzy czas ładowania każdej wtyczki i pokazuje, gdzie tracony jest czas przy logowaniu i w backendzie."
+
+msgid "Measures the server's CPU, file system and database. The test takes a few seconds."
+msgstr "Mierzy wydajność CPU, systemu plików i bazy danych serwera. Test trwa kilka sekund."
+
+msgid "Measuring duration (timer)"
+msgstr "Czas trwania pomiaru (timer)"
+
+msgid "Measuring was stopped automatically because the timer ran out (%s)."
+msgstr "Pomiar został automatycznie zatrzymany, ponieważ timer się skończył (%s)."
+
+msgid "Median (ms)"
+msgstr "Mediana (ms)"
+
+msgid "Memory used"
+msgstr "Użyta pamięć"
+
+msgid "No"
+msgstr "Nie"
+
+msgid "No hook data yet. Enable hook measurement and reload a page."
+msgstr "Brak danych o hookach. Włącz pomiar hooków i odśwież stronę."
+
+msgid "No measurements yet. Enable measurement and open wp-login.php or the backend."
+msgstr "Brak pomiarów. Włącz pomiar i otwórz wp-login.php lub backend."
+
+msgid "Note: The measurement only covers including the plugin files (plugin_loaded). Time that plugins spend later in hooks is part of the phases above."
+msgstr "Uwaga: pomiar obejmuje tylko dołączanie plików wtyczek (plugin_loaded). Czas, który wtyczki spędzają później w hookach, wchodzi w skład powyższych faz."
+
+msgid "Number of measurements: %d"
+msgstr "Liczba pomiarów: %d"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "OPcache extension loaded"
+msgstr "Rozszerzenie OPcache załadowane"
+
+msgid "OPcache is active and looks healthy."
+msgstr "OPcache jest aktywny i wygląda na sprawny."
+
+msgid "OPcache is loaded and enabled, but the status query is blocked for WordPress (disable_functions). Whether the cache works cannot be checked this way."
+msgstr "OPcache jest załadowany i włączony, ale zapytanie o status jest zablokowane dla WordPress (disable_functions). W ten sposób nie można sprawdzić, czy pamięć podręczna działa."
+
+msgid "OPcache is switched off in the configuration (opcache.enable is off)."
+msgstr "OPcache jest wyłączony w konfiguracji (opcache.enable jest wyłączone)."
+
+msgid "OPcache is unavailable or disabled. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "OPcache jest niedostępny lub wyłączony. PHP kompiluje wtedy wszystkie pliki wtyczek przy każdym żądaniu, co jest bardzo wolne przy wielu wtyczkach. Poproś hosting o włączenie OPcache."
+
+msgid "OPcache status"
+msgstr "Status OPcache"
+
+msgid "Other"
+msgstr "Inne"
+
+msgid "PHP interface (SAPI)"
+msgstr "Interfejs PHP (SAPI)"
+
+msgid "PHP version"
+msgstr "Wersja PHP"
+
+msgid "Peak memory (median): %s MB"
+msgstr "Szczytowe użycie pamięci (mediana): %s MB"
+
+msgid "Per operation (ms)"
+msgstr "Na operację (ms)"
+
+msgid "Phase"
+msgstr "Faza"
+
+msgid "Plugin"
+msgstr "Wtyczka"
+
+msgid "Plugin Load Time Profiler"
+msgstr "Plugin Load Time Profiler"
+
+msgid "Rating"
+msgstr "Ocena"
+
+msgid "Reading files (300 files)"
+msgstr "Odczyt plików (300 plików)"
+
+msgid "Record measurements as long as this option is enabled."
+msgstr "Zapisuj pomiary, dopóki ta opcja jest włączona."
+
+msgid "Remainder until shutdown"
+msgstr "Reszta do zamknięcia"
+
+msgid "Request types to measure"
+msgstr "Typy żądań do pomiaru"
+
+msgid "Reset measurements"
+msgstr "Zresetuj pomiary"
+
+msgid "Restarts due to full cache"
+msgstr "Restarty z powodu pełnej pamięci podręcznej"
+
+msgid "Results"
+msgstr "Wyniki"
+
+msgid "Save"
+msgstr "Zapisz"
+
+msgid "Scanning directories (%d PHP files)"
+msgstr "Skanowanie katalogów (%d plików PHP)"
+
+msgid "Server benchmark"
+msgstr "Benchmark serwera"
+
+msgid "Settings"
+msgstr "Ustawienia"
+
+msgid "Settings saved."
+msgstr "Ustawienia zapisane."
+
+msgid "Share"
+msgstr "Udział"
+
+msgid "Slow"
+msgstr "Wolno"
+
+msgid "Start benchmark"
+msgstr "Uruchom benchmark"
+
+msgid "Status query blocked"
+msgstr "Zapytanie o status zablokowane"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "The OPcache extension is not loaded in this PHP process. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "Rozszerzenie OPcache nie jest załadowane w tym procesie PHP. PHP kompiluje wtedy wszystkie pliki wtyczek przy każdym żądaniu, co jest bardzo wolne przy wielu wtyczkach. Poproś hosting o włączenie OPcache."
+
+msgid "The OPcache status cannot be retrieved (e.g. because of opcache.restrict_api or because OPcache is not active for this request)."
+msgstr "Nie można pobrać statusu OPcache (np. z powodu opcache.restrict_api lub dlatego, że OPcache nie jest aktywny dla tego żądania)."
+
+msgid "The SAPI cgi-fcgi or cgi usually means no persistent PHP process is running. OPcache then helps very little."
+msgstr "SAPI cgi-fcgi lub cgi zwykle oznacza, że nie działa trwały proces PHP. OPcache niewiele wtedy pomaga."
+
+msgid "The cache memory is almost full. Increase opcache.memory_consumption."
+msgstr "Pamięć podręczna jest prawie pełna. Zwiększ opcache.memory_consumption."
+
+msgid "The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files."
+msgstr "Pamięć podręczna była pełna. Zwiększ opcache.memory_consumption lub opcache.max_accelerated_files."
+
+msgid "The export applies the selection above: only measurements of the selected request type are included."
+msgstr "Eksport stosuje powyższy wybór: uwzględniane są tylko pomiary wybranego typu żądania."
+
+msgid "The hit rate is low. The cache is being refilled frequently."
+msgstr "Współczynnik trafień jest niski. Pamięć podręczna jest często zapełniana od nowa."
+
+msgid "The maximum number of scripts is almost reached. Increase opcache.max_accelerated_files."
+msgstr "Maksymalna liczba skryptów jest prawie osiągnięta. Zwiększ opcache.max_accelerated_files."
+
+msgid "The reference values are rough rules of thumb. Repeat the test at different times of day. If file access is slow, the cause is the host's storage, not WordPress or the plugins."
+msgstr "Wartości referencyjne to przybliżone reguły kciuka. Powtórz test o różnych porach dnia. Jeśli dostęp do plików jest wolny, przyczyną jest magazyn hostingu, a nie WordPress ani wtyczki."
+
+msgid "The status applies to the PHP process pool in which this page runs."
+msgstr "Status dotyczy puli procesów PHP, w której działa ta strona."
+
+msgid "The timer starts when measuring is switched on. When it runs out, measuring is switched off automatically so it no longer uses resources."
+msgstr "Timer startuje po włączeniu pomiaru. Gdy się skończy, pomiar jest automatycznie wyłączany, aby nie zużywał już zasobów."
+
+msgid "This plugin is not first in the load order. Plugins loaded before it are not recorded. Deactivate and reactivate it."
+msgstr "Ta wtyczka nie jest pierwsza w kolejności ładowania. Wtyczki ładowane przed nią nie są rejestrowane. Dezaktywuj ją i aktywuj ponownie."
+
+msgid "Time (ms)"
+msgstr "Czas (ms)"
+
+msgid "Time distribution of a request (median)"
+msgstr "Rozkład czasu żądania (mediana)"
+
+msgid "Timer runs until %1$s (%2$s left)."
+msgstr "Timer działa do %1$s (pozostało %2$s)."
+
+msgid "Times in ms, median of %d measurements. The total runtime of the hook functions registered by a plugin is measured (including hooks triggered within them). Functions under 1 ms are not stored."
+msgstr "Czasy w ms, mediana z %d pomiarów. Mierzony jest łączny czas działania funkcji hooków zarejestrowanych przez wtyczkę (łącznie z hookami wywoływanymi wewnątrz nich). Funkcje poniżej 1 ms nie są zapisywane."
+
+msgid "Total"
+msgstr "Razem"
+
+msgid "Total (ms)"
+msgstr "Razem (ms)"
+
+msgid "Until wp_loaded"
+msgstr "Do wp_loaded"
+
+msgid "Version %s"
+msgstr "Wersja %s"
+
+msgid "WordPress core"
+msgstr "Rdzeń WordPress"
+
+msgid "Yes"
+msgstr "Tak"
+
+msgid "You do not have permission."
+msgstr "Nie masz uprawnień."
+
+msgid "admin_init hooks"
+msgstr "hooki admin_init"
+
+msgid "all data"
+msgstr "wszystkie dane"
+
+msgid "init hooks"
+msgstr "hooki init"
+
+msgid "plugins_loaded hooks"
+msgstr "hooki plugins_loaded"
+
+msgid "unlimited (until switched off manually)"
+msgstr "bez limitu (do ręcznego wyłączenia)"

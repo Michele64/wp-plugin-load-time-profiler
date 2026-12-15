@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-plugin-load-time-profiler\n"
+"Last-Translator: Michele Chesi\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(empty)"
+msgstr "(空)"
+
+msgid "(not set)"
+msgstr "(未設定)"
+
+msgid "(unreadable)"
+msgstr "(読み取り不可)"
+
+msgid "1 hour"
+msgstr "1 時間"
+
+msgid "15 minutes"
+msgstr "15 分"
+
+msgid "24 hours"
+msgstr "24 時間"
+
+msgid "3 hours"
+msgstr "3 時間"
+
+msgid "30 minutes"
+msgstr "30 分"
+
+msgid "5 minutes"
+msgstr "5 分"
+
+msgid "AJAX"
+msgstr "AJAX"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Backend"
+msgstr "バックエンド"
+
+msgid "Before plugins (PHP, WordPress core, MU plugins)"
+msgstr "プラグインより前(PHP、WordPress コア、MU プラグイン)"
+
+msgid "CPU performance (200,000 × md5)"
+msgstr "CPU 性能(md5 × 200,000 回)"
+
+msgid "Cached scripts"
+msgstr "キャッシュ済みスクリプト"
+
+msgid "Checking files (stat)"
+msgstr "ファイルの確認 (stat)"
+
+msgid "Cron"
+msgstr "Cron"
+
+msgid "Database queries (median): %s"
+msgstr "データベースクエリ(中央値): %s"
+
+msgid "Database round trip (30 × SELECT 1)"
+msgstr "データベースの往復(SELECT 1 × 30 回)"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Export as CSV, plugins (%s)"
+msgstr "CSV でエクスポート、プラグイン (%s)"
+
+msgid "Export as JSON (%s)"
+msgstr "JSON でエクスポート (%s)"
+
+msgid "Files (avg.)"
+msgstr "ファイル(平均)"
+
+msgid "Frontend"
+msgstr "フロントエンド"
+
+msgid "Hit rate"
+msgstr "ヒット率"
+
+msgid "Hook measurement"
+msgstr "フック計測"
+
+msgid "Hook time (ms)"
+msgstr "フック時間 (ms)"
+
+msgid "Hook time per plugin (median)"
+msgstr "プラグインごとのフック時間(中央値)"
+
+msgid "Included PHP files (median): %s"
+msgstr "読み込まれた PHP ファイル(中央値): %s"
+
+msgid "Load Time Profiler"
+msgstr "Load Time Profiler"
+
+msgid "Load time per plugin (median)"
+msgstr "プラグインごとの読み込み時間(中央値)"
+
+msgid "Loading plugin files"
+msgstr "プラグインファイルの読み込み"
+
+msgid "Loading theme"
+msgstr "テーマの読み込み"
+
+msgid "Login (wp-login.php)"
+msgstr "ログイン (wp-login.php)"
+
+msgid "Maximum (ms)"
+msgstr "最大 (ms)"
+
+msgid "Maximum number of stored measurements"
+msgstr "保存する計測の最大数"
+
+msgid "Measure time per plugin in hooks (init, plugins_loaded, admin_init etc.)"
+msgstr "フック(init、plugins_loaded、admin_init など)でプラグインごとの時間を計測する"
+
+msgid "Measurement active"
+msgstr "計測有効"
+
+msgid "Measurements"
+msgstr "計測"
+
+msgid "Measurements deleted."
+msgstr "計測を削除しました。"
+
+msgid "Measures the load time of each plugin and shows where time is lost on login and in the backend."
+msgstr "各プラグインの読み込み時間を計測し、ログイン時や管理画面で時間が失われている箇所を示します。"
+
+msgid "Measures the server's CPU, file system and database. The test takes a few seconds."
+msgstr "サーバーの CPU、ファイルシステム、データベースを計測します。テストには数秒かかります。"
+
+msgid "Measuring duration (timer)"
+msgstr "計測時間(タイマー)"
+
+msgid "Measuring was stopped automatically because the timer ran out (%s)."
+msgstr "タイマーが切れたため、計測が自動的に停止しました (%s)。"
+
+msgid "Median (ms)"
+msgstr "中央値 (ms)"
+
+msgid "Memory used"
+msgstr "使用メモリ"
+
+msgid "No"
+msgstr "いいえ"
+
+msgid "No hook data yet. Enable hook measurement and reload a page."
+msgstr "フックのデータはまだありません。フック計測を有効にして、ページを再読み込みしてください。"
+
+msgid "No measurements yet. Enable measurement and open wp-login.php or the backend."
+msgstr "計測はまだありません。計測を有効にして、wp-login.php または管理画面を開いてください。"
+
+msgid "Note: The measurement only covers including the plugin files (plugin_loaded). Time that plugins spend later in hooks is part of the phases above."
+msgstr "注意: 計測の対象は、プラグインファイルの読み込み (plugin_loaded) のみです。プラグインが後でフック内で費やす時間は、上記のフェーズに含まれます。"
+
+msgid "Number of measurements: %d"
+msgstr "計測数: %d"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "OPcache extension loaded"
+msgstr "OPcache 拡張が読み込まれています"
+
+msgid "OPcache is active and looks healthy."
+msgstr "OPcache は有効で、正常に動作しているようです。"
+
+msgid "OPcache is loaded and enabled, but the status query is blocked for WordPress (disable_functions). Whether the cache works cannot be checked this way."
+msgstr "OPcache は読み込まれて有効ですが、ステータスの問い合わせが WordPress に対してブロックされています (disable_functions)。この方法では、キャッシュが機能しているか確認できません。"
+
+msgid "OPcache is switched off in the configuration (opcache.enable is off)."
+msgstr "OPcache は設定でオフになっています(opcache.enable がオフ)。"
+
+msgid "OPcache is unavailable or disabled. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "OPcache が利用できないか無効です。その場合、PHP はリクエストのたびにすべてのプラグインファイルを再コンパイルするため、プラグインが多いと非常に遅くなります。ホスティング会社に OPcache の有効化を依頼してください。"
+
+msgid "OPcache status"
+msgstr "OPcache のステータス"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "PHP interface (SAPI)"
+msgstr "PHP インターフェイス (SAPI)"
+
+msgid "PHP version"
+msgstr "PHP バージョン"
+
+msgid "Peak memory (median): %s MB"
+msgstr "ピークメモリ(中央値): %s MB"
+
+msgid "Per operation (ms)"
+msgstr "操作あたり (ms)"
+
+msgid "Phase"
+msgstr "フェーズ"
+
+msgid "Plugin"
+msgstr "プラグイン"
+
+msgid "Plugin Load Time Profiler"
+msgstr "Plugin Load Time Profiler"
+
+msgid "Rating"
+msgstr "評価"
+
+msgid "Reading files (300 files)"
+msgstr "ファイルの読み取り(300 ファイル)"
+
+msgid "Record measurements as long as this option is enabled."
+msgstr "このオプションが有効な間、計測を記録します。"
+
+msgid "Remainder until shutdown"
+msgstr "シャットダウンまでの残り"
+
+msgid "Request types to measure"
+msgstr "計測するリクエストの種類"
+
+msgid "Reset measurements"
+msgstr "計測をリセット"
+
+msgid "Restarts due to full cache"
+msgstr "キャッシュ満杯による再起動"
+
+msgid "Results"
+msgstr "結果"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Scanning directories (%d PHP files)"
+msgstr "ディレクトリのスキャン(PHP ファイル %d 件)"
+
+msgid "Server benchmark"
+msgstr "サーバーベンチマーク"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "Share"
+msgstr "割合"
+
+msgid "Slow"
+msgstr "遅い"
+
+msgid "Start benchmark"
+msgstr "ベンチマークを開始"
+
+msgid "Status query blocked"
+msgstr "ステータス問い合わせがブロックされています"
+
+msgid "Test"
+msgstr "テスト"
+
+msgid "The OPcache extension is not loaded in this PHP process. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "この PHP プロセスでは OPcache 拡張が読み込まれていません。その場合、PHP はリクエストのたびにすべてのプラグインファイルを再コンパイルするため、プラグインが多いと非常に遅くなります。ホスティング会社に OPcache の有効化を依頼してください。"
+
+msgid "The OPcache status cannot be retrieved (e.g. because of opcache.restrict_api or because OPcache is not active for this request)."
+msgstr "OPcache のステータスを取得できません(例: opcache.restrict_api が原因、またはこのリクエストで OPcache が有効でない場合)。"
+
+msgid "The SAPI cgi-fcgi or cgi usually means no persistent PHP process is running. OPcache then helps very little."
+msgstr "SAPI が cgi-fcgi または cgi の場合、通常は永続的な PHP プロセスが動作していません。その場合、OPcache はほとんど効果がありません。"
+
+msgid "The cache memory is almost full. Increase opcache.memory_consumption."
+msgstr "キャッシュメモリがほぼいっぱいです。opcache.memory_consumption を増やしてください。"
+
+msgid "The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files."
+msgstr "キャッシュがいっぱいになりました。opcache.memory_consumption または opcache.max_accelerated_files を増やしてください。"
+
+msgid "The export applies the selection above: only measurements of the selected request type are included."
+msgstr "エクスポートには上の選択が適用されます。選択したリクエストの種類の計測だけが含まれます。"
+
+msgid "The hit rate is low. The cache is being refilled frequently."
+msgstr "ヒット率が低くなっています。キャッシュが頻繁に再充填されています。"
+
+msgid "The maximum number of scripts is almost reached. Increase opcache.max_accelerated_files."
+msgstr "スクリプトの最大数にほぼ達しています。opcache.max_accelerated_files を増やしてください。"
+
+msgid "The reference values are rough rules of thumb. Repeat the test at different times of day. If file access is slow, the cause is the host's storage, not WordPress or the plugins."
+msgstr "参考値は大まかな目安です。時間帯を変えてテストを繰り返してください。ファイルアクセスが遅い場合、原因は WordPress やプラグインではなく、ホスティングのストレージです。"
+
+msgid "The status applies to the PHP process pool in which this page runs."
+msgstr "このステータスは、このページが動作している PHP プロセスプールに適用されます。"
+
+msgid "The timer starts when measuring is switched on. When it runs out, measuring is switched off automatically so it no longer uses resources."
+msgstr "タイマーは計測をオンにしたときに始まります。タイマーが切れると、リソースを使い続けないよう計測が自動的にオフになります。"
+
+msgid "This plugin is not first in the load order. Plugins loaded before it are not recorded. Deactivate and reactivate it."
+msgstr "このプラグインは読み込み順の先頭にありません。それより前に読み込まれるプラグインは記録されません。無効化してから再度有効化してください。"
+
+msgid "Time (ms)"
+msgstr "時間 (ms)"
+
+msgid "Time distribution of a request (median)"
+msgstr "リクエストの時間配分(中央値)"
+
+msgid "Timer runs until %1$s (%2$s left)."
+msgstr "タイマーは %1$s まで動作します(残り %2$s)。"
+
+msgid "Times in ms, median of %d measurements. The total runtime of the hook functions registered by a plugin is measured (including hooks triggered within them). Functions under 1 ms are not stored."
+msgstr "時間の単位は ms で、%d 件の計測の中央値です。プラグインが登録したフック関数の合計実行時間(その中で呼び出されたフックを含む)を計測します。1 ms 未満の関数は保存されません。"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Total (ms)"
+msgstr "合計 (ms)"
+
+msgid "Until wp_loaded"
+msgstr "wp_loaded まで"
+
+msgid "Version %s"
+msgstr "バージョン %s"
+
+msgid "WordPress core"
+msgstr "WordPress コア"
+
+msgid "Yes"
+msgstr "はい"
+
+msgid "You do not have permission."
+msgstr "権限がありません。"
+
+msgid "admin_init hooks"
+msgstr "admin_init フック"
+
+msgid "all data"
+msgstr "すべてのデータ"
+
+msgid "init hooks"
+msgstr "init フック"
+
+msgid "plugins_loaded hooks"
+msgstr "plugins_loaded フック"
+
+msgid "unlimited (until switched off manually)"
+msgstr "無制限(手動でオフにするまで)"

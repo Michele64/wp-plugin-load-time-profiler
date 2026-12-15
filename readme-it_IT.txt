@@ -1,9 +1,9 @@
 === Profilatore tempo di caricamento plugin ===
 Contributors: michelechesi
 Requires at least: 5.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 
 Misura il tempo di caricamento di ogni plugin e mostra dove si perde tempo al login e nel backend.
@@ -25,6 +25,9 @@ Gli aggiornamenti vengono ricevuti automaticamente tramite il repository GitHub.
 Nuova cartella e nuovo nome file del plugin (wp-plugin-load-time-profiler). Disattivare ed eliminare il vecchio plugin, poi attivare quello nuovo.
 
 == Changelog ==
+= 1.6.4 =
+* Aggiunte traduzioni: spagnolo, portoghese (Brasile), olandese, polacco, giapponese e cinese (semplificato). Il popup «Visualizza dettagli» ripiega ora anche sulla stessa lingua (ad es. de_AT mostra il testo tedesco). «Tested up to» portato a WordPress 7.2.
+
 = 1.6.3 =
 * L'esportazione applica ora in modo visibile la selezione fatta nella valutazione (tipo di richiesta): i pulsanti di esportazione la indicano, una nota la spiega e il nome del file contiene il tipo di richiesta.
 

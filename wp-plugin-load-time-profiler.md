@@ -1,6 +1,6 @@
 # Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.3
+**Version:** 1.6.4
 
 Entwicklerdokumentation. Deutscher Anzeigename in der Übersetzung: „Plugin-Ladezeit-Profiler“.
 
@@ -14,7 +14,7 @@ Findet heraus, welche Plugins Login, Backend oder Frontend verlangsamen. Entstan
 |---|---|
 | `wp-plugin-load-time-profiler.php` | Hauptdatei, Klasse `PLP_Profiler` (Messung, Admin-Seite, Benchmark, Export), Initialisierung des Updaters |
 | `uninstall.php` | Entfernt die Optionen `plp_settings`, `plp_samples`, `plp_version`, `plp_bench` |
-| `languages/` | `.po`/`.mo` für de_DE, da_DK, it_IT, fr_FR (Ausgangssprache Englisch) |
+| `languages/` | `.po`/`.mo` für de_DE, da_DK, it_IT, fr_FR, es_ES, pt_BR, nl_NL, pl_PL, ja, zh_CN (Ausgangssprache Englisch) |
 | `lib/plugin-update-checker/` | Plugin Update Checker 6.0 (MIT) für GitHub-Updates |
 | `readme.txt`, `readme-<locale>.txt` | WordPress-Readme (Englisch) und lokalisierte Readmes mit Changelog |
 | `release.sh` | Commit, Push, GitHub-Release (liest die Version nur) |
@@ -30,7 +30,7 @@ Findet heraus, welche Plugins Login, Backend oder Frontend verlangsamen. Entstan
 
 ## Sprachen
 
-Ausgangssprache der UI-Texte ist Englisch. `load_textdomain()` lädt die mitgelieferte Übersetzung anhand der Sprache (de, da, it, fr) aus `languages/`; für Englisch wird keine Datei benötigt. Neue Texte immer auf Englisch in `__()` / `esc_html__()` schreiben und danach `.pot`, `.po` und `.mo` für alle Sprachen ergänzen.
+Ausgangssprache der UI-Texte ist Englisch. `load_textdomain()` lädt die mitgelieferte Übersetzung anhand der Sprache (de, da, it, fr, es, pt, nl, pl, ja und zh_CN) aus `languages/`; für Englisch wird keine Datei benötigt. Neue Texte immer auf Englisch in `__()` / `esc_html__()` schreiben und danach `.pot`, `.po` und `.mo` für alle Sprachen ergänzen.
 
 ## Timer
 
@@ -48,6 +48,10 @@ Ausgangssprache der UI-Texte ist Englisch. `load_textdomain()` lädt die mitgeli
 ## Release-ZIP
 
 Das Release-Asset muss den Ordner `wp-plugin-load-time-profiler/` (ohne Versionsnummer) enthalten. `.gitattributes` hält Doku und Skripte aus dem Git-Archiv heraus; `release.sh` baut daraus `wp-plugin-load-time-profiler.zip`.
+
+## Versionsverlauf (Auszug)
+
+- **1.6.4** – Übersetzungen für Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht); `load_textdomain()` und der Details-Popup-Filter (Sprach-Fallback, z. B. `de_AT` → `de_DE`) erweitert; „Tested up to“ 7.2.
 
 ## Versionierung
 

@@ -1,9 +1,9 @@
 === Plugin Load Time Profiler ===
 Contributors: michelechesi
 Requires at least: 5.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.3
+Stable tag: 1.6.4
 License: GPLv2 or later
 
 Measures the load time of each plugin and shows where time is lost on login and in the backend.
@@ -25,6 +25,9 @@ Updates are delivered automatically via the GitHub repository.
 New plugin folder and file name (wp-plugin-load-time-profiler). Deactivate and delete the old plugin, then activate the new one.
 
 == Changelog ==
+= 1.6.4 =
+* Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified). The "View details" popup now also falls back to the same language (e.g. de_AT shows the German text). "Tested up to" raised to WordPress 7.2.
+
 = 1.6.3 =
 * The export now clearly applies the selection made in the results (request type): the export buttons name it, a note explains it and the file name contains the request type.
 

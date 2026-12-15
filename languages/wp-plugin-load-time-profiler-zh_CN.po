@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: wp-plugin-load-time-profiler\n"
+"Last-Translator: Michele Chesi\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "(empty)"
+msgstr "(空)"
+
+msgid "(not set)"
+msgstr "(未设置)"
+
+msgid "(unreadable)"
+msgstr "(无法读取)"
+
+msgid "1 hour"
+msgstr "1 小时"
+
+msgid "15 minutes"
+msgstr "15 分钟"
+
+msgid "24 hours"
+msgstr "24 小时"
+
+msgid "3 hours"
+msgstr "3 小时"
+
+msgid "30 minutes"
+msgstr "30 分钟"
+
+msgid "5 minutes"
+msgstr "5 分钟"
+
+msgid "AJAX"
+msgstr "AJAX"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Backend"
+msgstr "后台"
+
+msgid "Before plugins (PHP, WordPress core, MU plugins)"
+msgstr "插件之前(PHP、WordPress 核心、MU 插件)"
+
+msgid "CPU performance (200,000 × md5)"
+msgstr "CPU 性能(200,000 × md5)"
+
+msgid "Cached scripts"
+msgstr "已缓存的脚本"
+
+msgid "Checking files (stat)"
+msgstr "检查文件 (stat)"
+
+msgid "Cron"
+msgstr "Cron"
+
+msgid "Database queries (median): %s"
+msgstr "数据库查询(中位数):%s"
+
+msgid "Database round trip (30 × SELECT 1)"
+msgstr "数据库往返(30 × SELECT 1)"
+
+msgid "Export"
+msgstr "导出"
+
+msgid "Export as CSV, plugins (%s)"
+msgstr "导出为 CSV,插件 (%s)"
+
+msgid "Export as JSON (%s)"
+msgstr "导出为 JSON (%s)"
+
+msgid "Files (avg.)"
+msgstr "文件(平均)"
+
+msgid "Frontend"
+msgstr "前台"
+
+msgid "Hit rate"
+msgstr "命中率"
+
+msgid "Hook measurement"
+msgstr "钩子测量"
+
+msgid "Hook time (ms)"
+msgstr "钩子时间 (ms)"
+
+msgid "Hook time per plugin (median)"
+msgstr "每个插件的钩子时间(中位数)"
+
+msgid "Included PHP files (median): %s"
+msgstr "包含的 PHP 文件(中位数):%s"
+
+msgid "Load Time Profiler"
+msgstr "Load Time Profiler"
+
+msgid "Load time per plugin (median)"
+msgstr "每个插件的加载时间(中位数)"
+
+msgid "Loading plugin files"
+msgstr "加载插件文件"
+
+msgid "Loading theme"
+msgstr "加载主题"
+
+msgid "Login (wp-login.php)"
+msgstr "登录 (wp-login.php)"
+
+msgid "Maximum (ms)"
+msgstr "最大值 (ms)"
+
+msgid "Maximum number of stored measurements"
+msgstr "存储的测量次数上限"
+
+msgid "Measure time per plugin in hooks (init, plugins_loaded, admin_init etc.)"
+msgstr "在钩子(init、plugins_loaded、admin_init 等)中测量每个插件的时间"
+
+msgid "Measurement active"
+msgstr "测量已启用"
+
+msgid "Measurements"
+msgstr "测量"
+
+msgid "Measurements deleted."
+msgstr "测量已删除。"
+
+msgid "Measures the load time of each plugin and shows where time is lost on login and in the backend."
+msgstr "测量每个插件的加载时间,并显示登录和后台中时间损耗在哪里。"
+
+msgid "Measures the server's CPU, file system and database. The test takes a few seconds."
+msgstr "测量服务器的 CPU、文件系统和数据库。测试需要几秒钟。"
+
+msgid "Measuring duration (timer)"
+msgstr "测量时长(计时器)"
+
+msgid "Measuring was stopped automatically because the timer ran out (%s)."
+msgstr "由于计时器已到期,测量已自动停止(%s)。"
+
+msgid "Median (ms)"
+msgstr "中位数 (ms)"
+
+msgid "Memory used"
+msgstr "已用内存"
+
+msgid "No"
+msgstr "否"
+
+msgid "No hook data yet. Enable hook measurement and reload a page."
+msgstr "暂无钩子数据。请启用钩子测量并重新加载页面。"
+
+msgid "No measurements yet. Enable measurement and open wp-login.php or the backend."
+msgstr "暂无测量数据。请启用测量并打开 wp-login.php 或后台。"
+
+msgid "Note: The measurement only covers including the plugin files (plugin_loaded). Time that plugins spend later in hooks is part of the phases above."
+msgstr "注意:测量仅涵盖插件文件的引入 (plugin_loaded)。插件之后在钩子中花费的时间包含在上述阶段中。"
+
+msgid "Number of measurements: %d"
+msgstr "测量次数:%d"
+
+msgid "OK"
+msgstr "正常"
+
+msgid "OPcache extension loaded"
+msgstr "OPcache 扩展已加载"
+
+msgid "OPcache is active and looks healthy."
+msgstr "OPcache 已启用,看起来运行正常。"
+
+msgid "OPcache is loaded and enabled, but the status query is blocked for WordPress (disable_functions). Whether the cache works cannot be checked this way."
+msgstr "OPcache 已加载并启用,但状态查询对 WordPress 被屏蔽 (disable_functions)。因此无法通过这种方式检查缓存是否工作。"
+
+msgid "OPcache is switched off in the configuration (opcache.enable is off)."
+msgstr "OPcache 在配置中已关闭(opcache.enable 为关闭)。"
+
+msgid "OPcache is unavailable or disabled. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "OPcache 不可用或已禁用。此时 PHP 会在每次请求时重新编译所有插件文件,插件很多时会非常慢。请让主机商启用 OPcache。"
+
+msgid "OPcache status"
+msgstr "OPcache 状态"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "PHP interface (SAPI)"
+msgstr "PHP 接口 (SAPI)"
+
+msgid "PHP version"
+msgstr "PHP 版本"
+
+msgid "Peak memory (median): %s MB"
+msgstr "峰值内存(中位数):%s MB"
+
+msgid "Per operation (ms)"
+msgstr "每次操作 (ms)"
+
+msgid "Phase"
+msgstr "阶段"
+
+msgid "Plugin"
+msgstr "插件"
+
+msgid "Plugin Load Time Profiler"
+msgstr "Plugin Load Time Profiler"
+
+msgid "Rating"
+msgstr "评级"
+
+msgid "Reading files (300 files)"
+msgstr "读取文件(300 个文件)"
+
+msgid "Record measurements as long as this option is enabled."
+msgstr "只要启用此选项,就会记录测量数据。"
+
+msgid "Remainder until shutdown"
+msgstr "关闭前的剩余部分"
+
+msgid "Request types to measure"
+msgstr "要测量的请求类型"
+
+msgid "Reset measurements"
+msgstr "重置测量"
+
+msgid "Restarts due to full cache"
+msgstr "因缓存已满而重启"
+
+msgid "Results"
+msgstr "结果"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Scanning directories (%d PHP files)"
+msgstr "扫描目录(%d 个 PHP 文件)"
+
+msgid "Server benchmark"
+msgstr "服务器基准测试"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+msgid "Share"
+msgstr "占比"
+
+msgid "Slow"
+msgstr "慢"
+
+msgid "Start benchmark"
+msgstr "开始基准测试"
+
+msgid "Status query blocked"
+msgstr "状态查询被屏蔽"
+
+msgid "Test"
+msgstr "测试"
+
+msgid "The OPcache extension is not loaded in this PHP process. PHP then recompiles all plugin files on every request, which is very slow with many plugins. Ask your host to enable OPcache."
+msgstr "此 PHP 进程中未加载 OPcache 扩展。此时 PHP 会在每次请求时重新编译所有插件文件,插件很多时会非常慢。请让主机商启用 OPcache。"
+
+msgid "The OPcache status cannot be retrieved (e.g. because of opcache.restrict_api or because OPcache is not active for this request)."
+msgstr "无法获取 OPcache 状态(例如由于 opcache.restrict_api,或因为此请求未启用 OPcache)。"
+
+msgid "The SAPI cgi-fcgi or cgi usually means no persistent PHP process is running. OPcache then helps very little."
+msgstr "SAPI 为 cgi-fcgi 或 cgi 通常意味着没有持久的 PHP 进程在运行。此时 OPcache 几乎没有帮助。"
+
+msgid "The cache memory is almost full. Increase opcache.memory_consumption."
+msgstr "缓存内存几乎已满。请增大 opcache.memory_consumption。"
+
+msgid "The cache was full. Increase opcache.memory_consumption or opcache.max_accelerated_files."
+msgstr "缓存曾经已满。请增大 opcache.memory_consumption 或 opcache.max_accelerated_files。"
+
+msgid "The export applies the selection above: only measurements of the selected request type are included."
+msgstr "导出会应用上面的选择:只包含所选请求类型的测量数据。"
+
+msgid "The hit rate is low. The cache is being refilled frequently."
+msgstr "命中率较低。缓存正在频繁重新填充。"
+
+msgid "The maximum number of scripts is almost reached. Increase opcache.max_accelerated_files."
+msgstr "脚本数量几乎已达上限。请增大 opcache.max_accelerated_files。"
+
+msgid "The reference values are rough rules of thumb. Repeat the test at different times of day. If file access is slow, the cause is the host's storage, not WordPress or the plugins."
+msgstr "参考值只是粗略的经验法则。请在一天中的不同时间重复测试。如果文件访问很慢,原因在于主机的存储,而不是 WordPress 或插件。"
+
+msgid "The status applies to the PHP process pool in which this page runs."
+msgstr "该状态适用于运行此页面的 PHP 进程池。"
+
+msgid "The timer starts when measuring is switched on. When it runs out, measuring is switched off automatically so it no longer uses resources."
+msgstr "计时器在开启测量时启动。到期后,测量会自动关闭,从而不再占用资源。"
+
+msgid "This plugin is not first in the load order. Plugins loaded before it are not recorded. Deactivate and reactivate it."
+msgstr "此插件不在加载顺序的第一位。在它之前加载的插件不会被记录。请停用后重新启用它。"
+
+msgid "Time (ms)"
+msgstr "时间 (ms)"
+
+msgid "Time distribution of a request (median)"
+msgstr "请求的时间分布(中位数)"
+
+msgid "Timer runs until %1$s (%2$s left)."
+msgstr "计时器运行至 %1$s(剩余 %2$s)。"
+
+msgid "Times in ms, median of %d measurements. The total runtime of the hook functions registered by a plugin is measured (including hooks triggered within them). Functions under 1 ms are not stored."
+msgstr "时间单位为 ms,为 %d 次测量的中位数。测量的是插件注册的钩子函数的总运行时间(包括其中触发的钩子)。不足 1 ms 的函数不会被存储。"
+
+msgid "Total"
+msgstr "合计"
+
+msgid "Total (ms)"
+msgstr "合计 (ms)"
+
+msgid "Until wp_loaded"
+msgstr "直到 wp_loaded"
+
+msgid "Version %s"
+msgstr "版本 %s"
+
+msgid "WordPress core"
+msgstr "WordPress 核心"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "You do not have permission."
+msgstr "您没有权限。"
+
+msgid "admin_init hooks"
+msgstr "admin_init 钩子"
+
+msgid "all data"
+msgstr "所有数据"
+
+msgid "init hooks"
+msgstr "init 钩子"
+
+msgid "plugins_loaded hooks"
+msgstr "plugins_loaded 钩子"
+
+msgid "unlimited (until switched off manually)"
+msgstr "不限(直到手动关闭)"

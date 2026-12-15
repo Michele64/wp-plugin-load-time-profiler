@@ -3,7 +3,7 @@
  * Plugin Name:       Plugin Load Time Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
  * Description:       Measures the load time of each plugin and shows where time is lost on login and in the backend.
- * Version:           1.6.3
+ * Version:           1.6.4
  * Requires at least: 5.1
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLP_VERSION', '1.6.3' );
+define( 'PLP_VERSION', '1.6.4' );
 define( 'PLP_GITHUB_REPO', 'https://github.com/Michele64/wp-plugin-load-time-profiler/' );
 define( 'PLP_FILE', __FILE__ );
 define( 'PLP_TEXTDOMAIN', 'wp-plugin-load-time-profiler' );
@@ -583,13 +583,24 @@ final class PLP_Profiler {
 			'da' => 'da_DK',
 			'it' => 'it_IT',
 			'fr' => 'fr_FR',
+			'es' => 'es_ES',
+			'pt' => 'pt_BR',
+			'nl' => 'nl_NL',
+			'pl' => 'pl_PL',
+			'ja' => 'ja',
 		);
 		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
 		$lang   = strtolower( substr( $locale, 0, 2 ) );
-		if ( isset( $map[ $lang ] ) ) {
+		$target = '';
+		if ( 'zh_CN' === $locale || 'zh_SG' === $locale ) {
+			$target = 'zh_CN'; // Simplified Chinese only; zh_TW/zh_HK stay English.
+		} elseif ( isset( $map[ $lang ] ) ) {
+			$target = $map[ $lang ];
+		}
+		if ( '' !== $target ) {
 			load_textdomain(
 				PLP_TEXTDOMAIN,
-				plugin_dir_path( PLP_FILE ) . 'languages/' . PLP_TEXTDOMAIN . '-' . $map[ $lang ] . '.mo'
+				plugin_dir_path( PLP_FILE ) . 'languages/' . PLP_TEXTDOMAIN . '-' . $target . '.mo'
 			);
 		}
 	}
@@ -1365,9 +1376,15 @@ function plp_localize_plugin_info( $info, $response = null ) {
 	if ( ! is_object( $info ) || ! isset( $info->sections ) ) {
 		return $info;
 	}
-	$file = __DIR__ . '/readme-' . determine_locale() . '.txt';
+	$locale = determine_locale();
+	$file   = __DIR__ . '/readme-' . $locale . '.txt';
 	if ( ! is_readable( $file ) ) {
-		return $info;
+		// Same-language fallback (e.g. de_AT -> readme-de_DE.txt).
+		$same = glob( __DIR__ . '/readme-' . substr( $locale, 0, 2 ) . '_*.txt' );
+		if ( empty( $same ) || ! is_readable( $same[0] ) ) {
+			return $info;
+		}
+		$file = $same[0];
 	}
 	$names = array(
 		'description'    => 'description',
