@@ -1,9 +1,9 @@
 === Plugin-Ladezeit-Profiler ===
 Contributors: michelechesi
-Requires at least: 5.1
+Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 
 Misst pro Plugin die Ladezeit und zeigt, wo bei Login und Backend die Zeit verloren geht.
@@ -11,7 +11,7 @@ Misst pro Plugin die Ladezeit und zeigt, wo bei Login und Backend die Zeit verlo
 == Description ==
 Das Plugin sortiert sich beim Aktivieren an die erste Stelle der Ladereihenfolge und misst über den Hook plugin_loaded, wie lange das Einbinden jedes Plugins dauert (inkl. Anzahl eingebundener PHP-Dateien). Zusätzlich wird eine Anfrage in Phasen zerlegt (vor den Plugins, plugins_loaded, Theme, init, wp_loaded, admin_init, Rest). Ausgewertet wird der Median über die gespeicherten Messungen unter Werkzeuge → Ladezeit-Profiler.
 
-Übersetzungen: Englisch (Quellsprache), Deutsch, Dänisch, Italienisch, Französisch.
+Übersetzungen: Englisch (Quellsprache), Deutsch, Dänisch, Italienisch, Französisch, Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht).
 
 == Installation ==
 
@@ -30,6 +30,13 @@ Neuer Plugin-Ordner und Dateiname (wp-plugin-load-time-profiler). Das alte Plugi
 major x.0.0 = inkompatible Änderungen, minor 0.x.0 = neue Funktionen, patch 0.0.x = Fehlerbehebungen.
 
 == Changelog ==
+= 1.6.5 =
+* Fix: In der OPcache-Anzeige war ein deutscher Text („MB von“) fest verdrahtet und nicht übersetzbar; die Speicher-Zeile ist jetzt vollständig übersetzbar.
+* „Requires at least“ auf WordPress 5.3 angehoben, da die Timer-Hinweise wp_date() verwenden (ab WordPress 5.3 verfügbar).
+* Toten Code entfernt: Der Hook mu_plugin_loaded feuert bei einem regulären Plugin nie, Must-use-Plugins werden nur über die Phase „before“ erfasst.
+* Eine versehentlich im Release-ZIP enthaltene leere Datei entfernt.
+* CSV-Export: fputcsv() übergibt den Escape-Parameter jetzt explizit (dessen Standardwert ist ab PHP 8.4 veraltet).
+
 = 1.6.4 =
 * Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht). Das Popup „Details ansehen“ greift jetzt auch auf dieselbe Sprache zurück (z. B. zeigt de_AT den deutschen Text). „Getestet bis“ auf WordPress 7.2 angehoben.
 

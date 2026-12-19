@@ -1,9 +1,9 @@
 === Plugin Load Time Profiler ===
 Contributors: michelechesi
-Requires at least: 5.1
+Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 
 Mierzy czas ładowania każdej wtyczki i pokazuje, gdzie tracony jest czas przy logowaniu i w backendzie.
@@ -20,6 +20,13 @@ Przy aktywacji wtyczka przenosi się na pierwsze miejsce w kolejności ładowani
 Aktualizacje są dostarczane automatycznie przez repozytorium GitHub.
 
 == Changelog ==
+
+= 1.6.5 =
+* Poprawiono: status OPcache zawierał zakodowaną na stałe niemiecką frazę („MB von”), której nie można było przetłumaczyć; wiersz pamięci jest teraz w pełni tłumaczalny.
+* „Requires at least” podniesiono do WordPress 5.3, ponieważ powiadomienia timera używają wp_date() (dostępne od WordPress 5.3).
+* Usunięto martwy kod: hook mu_plugin_loaded nigdy nie jest wywoływany dla zwykłej wtyczki, więc wtyczki must-use są objęte tylko fazą „before”.
+* Usunięto pusty plik, który przypadkowo trafił do ZIP-a wydania.
+* Eksport CSV: fputcsv() przekazuje teraz parametr escape jawnie (jego wartość domyślna jest przestarzała od PHP 8.4).
 
 = 1.6.4 =
 * Dodano tłumaczenia: hiszpański, portugalski (Brazylia), niderlandzki, polski, japoński i chiński (uproszczony); są ładowane zgodnie z językiem witryny. Okno „Szczegóły” korzysta teraz także z tego samego języka (np. de_AT pokazuje tekst niemiecki); „Przetestowano do” zaktualizowano do WordPress 7.2.

@@ -1,9 +1,9 @@
 === Plugin Load Time Profiler ===
 Contributors: michelechesi
-Requires at least: 5.1
+Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 
 各プラグインの読み込み時間を計測し、ログイン時や管理画面で時間が失われている箇所を示します。
@@ -20,6 +20,13 @@ License: GPLv2 or later
 更新は GitHub リポジトリから自動的に配信されます。
 
 == Changelog ==
+
+= 1.6.5 =
+* 修正: OPcache ステータスに翻訳できないハードコードされたドイツ語文字列（「MB von」）が含まれていました。メモリ行は完全に翻訳可能になりました。
+* タイマー通知が wp_date()（WordPress 5.3 以降で利用可能）を使用しているため、「Requires at least」を WordPress 5.3 に引き上げました。
+* デッドコードを削除: mu_plugin_loaded フックは通常のプラグインでは発火しないため、must-use プラグインは「before」フェーズでのみカバーされます。
+* リリース ZIP に誤って含まれていた空のファイルを削除しました。
+* CSV エクスポート: fputcsv() が escape パラメータを明示的に渡すようになりました（デフォルト値は PHP 8.4 で非推奨）。
 
 = 1.6.4 =
 * スペイン語、ポルトガル語(ブラジル)、オランダ語、ポーランド語、日本語、中国語(簡体字)の翻訳を追加しました(サイトの言語に応じて読み込まれます)。「詳細を表示」ポップアップは同じ言語へのフォールバックにも対応しました(例: de_AT ではドイツ語のテキストを表示)。「動作確認済みバージョン」を WordPress 7.2 に更新しました。

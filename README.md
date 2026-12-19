@@ -1,8 +1,8 @@
 # Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.4
+**Version:** 1.6.5
 
-WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is English by default (source language) and ships with German, Danish, Italian and French translations.
+WordPress plugin that measures how long each plugin takes to load and shows where time is lost on login and in the backend. The admin UI is English by default (source language) and ships with German, Danish, Italian, French, Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified) translations.
 
 ## Features
 

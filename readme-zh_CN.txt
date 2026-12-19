@@ -1,9 +1,9 @@
 === Plugin Load Time Profiler ===
 Contributors: michelechesi
-Requires at least: 5.1
+Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 
 测量每个插件的加载时间,并显示登录和后台中时间损耗在哪里。
@@ -20,6 +20,13 @@ License: GPLv2 or later
 更新会通过 GitHub 仓库自动推送。
 
 == Changelog ==
+
+= 1.6.5 =
+* 修复：OPcache 状态中包含无法翻译的硬编码德语字符串（「MB von」），内存行现已完全可翻译。
+* 将 "Requires at least" 提升至 WordPress 5.3，因为计时器通知使用了 wp_date()（自 WordPress 5.3 起可用）。
+* 移除无效代码：mu_plugin_loaded 钩子对常规插件永远不会触发，因此 must-use 插件仅由 "before" 阶段覆盖。
+* 移除了一个误入发布 ZIP 的空文件。
+* CSV 导出：fputcsv() 现在显式传递 escape 参数（其默认值自 PHP 8.4 起已弃用）。
 
 = 1.6.4 =
 * 新增翻译:西班牙语、葡萄牙语(巴西)、荷兰语、波兰语、日语和简体中文(根据站点语言加载)。“查看详情”弹窗现在也会回退到相同语言(例如 de_AT 显示德语文本);“已测试到”更新为 WordPress 7.2。

@@ -1,6 +1,6 @@
 # Plugin Load Time Profiler (wp-plugin-load-time-profiler)
 
-**Version:** 1.6.4
+**Version:** 1.6.5
 
 Entwicklerdokumentation. Deutscher Anzeigename in der Übersetzung: „Plugin-Ladezeit-Profiler“.
 
@@ -22,7 +22,7 @@ Findet heraus, welche Plugins Login, Backend oder Frontend verlangsamen. Entstan
 ## Funktionsweise
 
 - Sortiert sich bei der Aktivierung an die erste Stelle von `active_plugins` (der Filter `pre_update_option_active_plugins` hält die Position).
-- `plugin_loaded` / `mu_plugin_loaded` mit Priorität `PHP_INT_MIN` messen die Zeit zwischen zwei Plugin-Ladevorgängen.
+- `plugin_loaded` mit Priorität `PHP_INT_MIN` misst die Zeit zwischen zwei Plugin-Ladevorgängen. Must-use-Plugins laden davor und erscheinen nur in der Phase „before“ (der Hook `mu_plugin_loaded` feuert, bevor reguläre Plugins geladen werden, und ist von hier aus nicht erreichbar).
 - Marker bei `plugins_loaded`, `after_setup_theme`, `init`, `wp_loaded`, `admin_init`, `shutdown` liefern die Phasenanalyse.
 - Die Hook-Messung umschließt die Callbacks ausgewählter Hooks (`WRAP_HOOKS`) und ordnet sie Plugin/Theme/Kern zu.
 - Die Messungen (Median über `max_samples`) liegen in der Option `plp_samples`.
@@ -51,6 +51,7 @@ Das Release-Asset muss den Ordner `wp-plugin-load-time-profiler/` (ohne Versions
 
 ## Versionsverlauf (Auszug)
 
+- **1.6.5** – Fix: hartkodierter deutscher String in der OPcache-Speicherzeile jetzt übersetzbar (neue msgid in .pot/.po/.mo); „Requires at least“ auf 5.3 angehoben (wp_date() ab WP 5.3); toter Code (`mu_plugin_loaded`) und leere Datei `standard` entfernt; `fputcsv()` mit explizitem Escape-Parameter (PHP 8.4).
 - **1.6.4** – Übersetzungen für Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht); `load_textdomain()` und der Details-Popup-Filter (Sprach-Fallback, z. B. `de_AT` → `de_DE`) erweitert; „Tested up to“ 7.2.
 
 ## Versionierung

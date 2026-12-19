@@ -1,9 +1,9 @@
 === Plugin Load Time Profiler ===
 Contributors: michelechesi
-Requires at least: 5.1
+Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 
 Meet de laadtijd van elke plugin en toont waar tijd verloren gaat bij het inloggen en in de backend.
@@ -20,6 +20,13 @@ Bij activering verplaatst de plugin zichzelf naar de eerste plek in de laadvolgo
 Updates worden automatisch geleverd via de GitHub-repository.
 
 == Changelog ==
+
+= 1.6.5 =
+* Opgelost: de OPcache-status bevatte een hardgecodeerde Duitse tekst ("MB von") die niet vertaald kon worden; de geheugenrij is nu volledig vertaalbaar.
+* "Requires at least" verhoogd naar WordPress 5.3, omdat de timer-meldingen wp_date() gebruiken (beschikbaar sinds WordPress 5.3).
+* Dode code verwijderd: de hook mu_plugin_loaded wordt nooit aangeroepen voor een reguliere plugin, dus must-use-plugins worden alleen gedekt door de fase "before".
+* Een leeg bestand dat per ongeluk in de release-ZIP zat, verwijderd.
+* CSV-export: fputcsv() geeft nu expliciet de escape-parameter door (de standaardwaarde is verouderd vanaf PHP 8.4).
 
 = 1.6.4 =
 * Vertalingen toegevoegd voor Spaans, Portugees (Brazilië), Nederlands, Pools, Japans en Chinees (vereenvoudigd); ze worden geladen op basis van de sitetaal. De popup “Details bekijken” valt nu ook terug op dezelfde taal (bijv. de_AT toont de Duitse tekst); “Getest tot” bijgewerkt naar WordPress 7.2.

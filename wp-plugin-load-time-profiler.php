@@ -3,8 +3,8 @@
  * Plugin Name:       Plugin Load Time Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
  * Description:       Measures the load time of each plugin and shows where time is lost on login and in the backend.
- * Version:           1.6.4
- * Requires at least: 5.1
+ * Version:           1.6.5
+ * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Michele Chesi
  * Author URI:        https://github.com/Michele64
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLP_VERSION', '1.6.4' );
+define( 'PLP_VERSION', '1.6.5' );
 define( 'PLP_GITHUB_REPO', 'https://github.com/Michele64/wp-plugin-load-time-profiler/' );
 define( 'PLP_FILE', __FILE__ );
 define( 'PLP_TEXTDOMAIN', 'wp-plugin-load-time-profiler' );
@@ -63,7 +63,6 @@ final class PLP_Profiler {
 
 		self::$last_files = count( get_included_files() );
 
-		add_action( 'mu_plugin_loaded', array( __CLASS__, 'on_mu_plugin_loaded' ), PHP_INT_MIN );
 		add_action( 'plugin_loaded', array( __CLASS__, 'on_plugin_loaded' ), PHP_INT_MIN );
 
 		foreach ( array( 'plugins_loaded', 'after_setup_theme', 'init', 'wp_loaded', 'admin_init', 'shutdown' ) as $hook ) {
@@ -164,10 +163,6 @@ final class PLP_Profiler {
 
 	public static function on_plugin_loaded( $file ) {
 		self::lap( plugin_basename( $file ) );
-	}
-
-	public static function on_mu_plugin_loaded( $file ) {
-		self::lap( 'MU: ' . basename( $file ) );
 	}
 
 	private static function mark( $name ) {
@@ -816,11 +811,11 @@ final class PLP_Profiler {
 			header( 'Content-Disposition: attachment; filename="' . $name . '.csv"' );
 			$out = fopen( 'php://output', 'w' );
 			fwrite( $out, "\xEF\xBB\xBF" ); // UTF-8 BOM for Excel.
-			fputcsv( $out, array( __( 'Plugin', PLP_TEXTDOMAIN ), __( 'Median (ms)', PLP_TEXTDOMAIN ), __( 'Maximum (ms)', PLP_TEXTDOMAIN ), __( 'Files (avg.)', PLP_TEXTDOMAIN ), __( 'Measurements', PLP_TEXTDOMAIN ), __( 'Hook time (ms)', PLP_TEXTDOMAIN ) ), ';' );
+			fputcsv( $out, array( __( 'Plugin', PLP_TEXTDOMAIN ), __( 'Median (ms)', PLP_TEXTDOMAIN ), __( 'Maximum (ms)', PLP_TEXTDOMAIN ), __( 'Files (avg.)', PLP_TEXTDOMAIN ), __( 'Measurements', PLP_TEXTDOMAIN ), __( 'Hook time (ms)', PLP_TEXTDOMAIN ) ), ';', '"', '\\' );
 			$hk = $agg['hooks']['rows'];
 			foreach ( $agg['plugins'] as $p ) {
 				$lbl = false !== strpos( $p['plugin'], '/' ) ? strtok( $p['plugin'], '/' ) : $p['plugin'];
-				fputcsv( $out, array( $p['plugin'], $p['median_ms'], $p['max_ms'], $p['avg_files'], $p['samples'], isset( $hk[ $lbl ] ) ? $hk[ $lbl ]['total'] : '' ), ';' );
+				fputcsv( $out, array( $p['plugin'], $p['median_ms'], $p['max_ms'], $p['avg_files'], $p['samples'], isset( $hk[ $lbl ] ) ? $hk[ $lbl ]['total'] : '' ), ';', '"', '\\' );
 			}
 			fclose( $out );
 			exit;
@@ -1165,7 +1160,13 @@ final class PLP_Profiler {
 		self::opcache_row( __( 'Hit rate', PLP_TEXTDOMAIN ), number_format_i18n( $hit, 2 ) . ' %', $hit < 95 );
 		self::opcache_row(
 			__( 'Memory used', PLP_TEXTDOMAIN ),
-			sprintf( '%s MB von %s MB (%s %%)', number_format_i18n( ( $used + $wasted ) / 1048576, 1 ), number_format_i18n( $total / 1048576, 1 ), number_format_i18n( $pct, 1 ) ),
+			sprintf(
+				/* translators: 1: used memory in MB, 2: total memory in MB, 3: usage in percent */
+				__( '%1$s MB of %2$s MB (%3$s %%)', PLP_TEXTDOMAIN ),
+				number_format_i18n( ( $used + $wasted ) / 1048576, 1 ),
+				number_format_i18n( $total / 1048576, 1 ),
+				number_format_i18n( $pct, 1 )
+			),
 			$pct > 90
 		);
 		self::opcache_row(
