@@ -2,6 +2,7 @@
 /**
  * Plugin Name:       Plugin Load Time Profiler
  * Plugin URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
+ * Update URI:        https://github.com/Michele64/wp-plugin-load-time-profiler
  * Description:       Measures the load time of each plugin and shows where time is lost on login and in the backend.
  * Version:           1.6.5
  * Requires at least: 5.3

@@ -48,7 +48,7 @@ English (source language), German, Danish, Italian, French, Spanish, Portuguese 
 ./release.sh --yes    # without confirmation
 ```
 
-`release.sh` never modifies files; update the version in all files first. Requires `git` and `gh` (logged in).
+`release.sh` never modifies tracked files; update the version in all files first. It leaves the release ZIP as `<slug>-<version>.zip` in the parent folder (project folder, gitignored). Requires `git` and `gh` (logged in).
 
 ## Changelog
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reads the version from the main plugin file, checks that it matches everywhere,
-# then commits, pushes and creates the GitHub release. Never modifies files.
+# then commits, pushes and creates the GitHub release. Never modifies tracked files;
+# it leaves the release ZIP (<slug>-<version>.zip, gitignored) in the parent folder.
 # Usage: ./release.sh [--yes]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -31,5 +32,6 @@ git push origin main
 
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 git archive --format=zip --prefix="$SLUG/" -o "$tmp/$SLUG.zip" HEAD
+cp "$tmp/$SLUG.zip" "../$SLUG-$ver.zip" # local copy in parent folder (project folder), *.zip is gitignored
 gh release create "v$ver" "$tmp/$SLUG.zip" --title "v$ver" --notes "Version $ver – see readme.txt (changelog)"
-echo "Done: v$ver"
+echo "Done: v$ver (local ZIP: ../$SLUG-$ver.zip)"

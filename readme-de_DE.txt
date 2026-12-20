@@ -1,5 +1,5 @@
 === Plugin-Ladezeit-Profiler ===
-Contributors: michelechesi
+Contributors: Michele64
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.4

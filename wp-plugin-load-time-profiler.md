@@ -47,7 +47,7 @@ Ausgangssprache der UI-Texte ist Englisch. `load_textdomain()` lädt die mitgeli
 
 ## Release-ZIP
 
-Das Release-Asset muss den Ordner `wp-plugin-load-time-profiler/` (ohne Versionsnummer) enthalten. `.gitattributes` hält Doku und Skripte aus dem Git-Archiv heraus; `release.sh` baut daraus `wp-plugin-load-time-profiler.zip`.
+Das Release-Asset muss den Ordner `wp-plugin-load-time-profiler/` (ohne Versionsnummer) enthalten. `.gitattributes` hält Doku und Skripte aus dem Git-Archiv heraus; `release.sh` baut daraus `wp-plugin-load-time-profiler.zip` (GitHub-Asset) und legt zusätzlich eine Kopie als `wp-plugin-load-time-profiler-<version>.zip` im übergeordneten Projektordner ab (Elternverzeichnis des Plugin-Ordners, wegen `*.zip` in `.gitignore` nicht versioniert).
 
 ## Versionsverlauf (Auszug)
 
